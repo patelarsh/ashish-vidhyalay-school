@@ -158,9 +158,9 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
 
   return (
     <div>
-      {/* 1A. Mobile-Only Pure Image Hero Carousel (Admin-managed, separate mobile image supported) */}
+      {/* 1A. Mobile-Only Pure Image Hero Carousel (matches exact natural image size — zero cropping) */}
       <section
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#183D3E] md:hidden"
+        className="relative w-full overflow-hidden bg-[#183D3E] md:hidden"
         aria-label="Mobile campus gallery slider"
       >
         {activeSlides.map((slide, idx) => {
@@ -174,8 +174,10 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
               width={800}
               height={600}
               fetchPriority={idx === 0 ? "high" : "auto"}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-                active ? "opacity-100" : "opacity-0"
+              className={`block w-full transition-opacity duration-700 ${
+                active
+                  ? "relative z-[1] h-auto opacity-100"
+                  : "pointer-events-none absolute inset-0 h-full object-contain opacity-0"
               }`}
             />
           );
@@ -227,9 +229,9 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
         )}
       </section>
 
-      {/* 1B. Desktop-Only Pure Image Hero Carousel (Admin-managed) */}
+      {/* 1B. Desktop-Only Pure Image Hero Carousel (matches exact natural image size — zero cropping) */}
       <section
-        className="group relative hidden h-[520px] w-full overflow-hidden bg-[#183D3E] md:block lg:h-[600px]"
+        className="group relative hidden w-full overflow-hidden bg-[#183D3E] md:block"
         aria-label="Campus gallery slider"
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
@@ -244,8 +246,10 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
               width={1600}
               height={900}
               fetchPriority={idx === 0 ? "high" : "auto"}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out ${
-                active ? "scale-[1.02] opacity-100" : "scale-100 opacity-0"
+              className={`block w-full transition-opacity duration-700 ${
+                active
+                  ? "relative z-[1] h-auto opacity-100"
+                  : "pointer-events-none absolute inset-0 h-full object-contain opacity-0"
               }`}
             />
           );

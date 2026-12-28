@@ -5,12 +5,13 @@ import { NextResponse } from "next/server";
 import { getActiveAdminSession, unauthorizedResponse } from "@/lib/auth";
 
 const UPLOAD_DIR = path.resolve(process.cwd(), "public", "uploads");
-const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 const ALLOWED_EXT: Record<string, string> = {
   "image/jpeg": ".jpg",
   "image/png": ".png",
   "image/webp": ".webp",
+  "image/gif": ".gif",
+  "image/avif": ".avif",
 };
 
 export async function POST(req: Request) {
@@ -30,14 +31,7 @@ export async function POST(req: Request) {
     const ext = ALLOWED_EXT[file.type];
     if (!ext) {
       return NextResponse.json(
-        { error: { code: "UNSUPPORTED_TYPE", message: "Only JPG, PNG, or WEBP images are allowed." } },
-        { status: 400 }
-      );
-    }
-
-    if (file.size > MAX_BYTES) {
-      return NextResponse.json(
-        { error: { code: "FILE_TOO_LARGE", message: "Image must be 5 MB or smaller." } },
+        { error: { code: "UNSUPPORTED_TYPE", message: "Only JPG, PNG, WEBP, GIF, or AVIF images are allowed." } },
         { status: 400 }
       );
     }
