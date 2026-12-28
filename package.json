@@ -1,0 +1,18 @@
+{
+  "name": "school-os",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/website",
+    "apps/admin",
+    "packages/shared-types"
+  ],
+  "scripts": {
+    "dev:website": "npm --workspace=apps/website run dev",
+    "dev:admin": "npm --workspace=apps/admin run dev",
+    "build:website": "npm --workspace=apps/website run build",
+    "build:admin": "npm --workspace=apps/admin run build",
+    "build": "npm run build:website && npm run build:admin",
+    "typecheck": "npm --workspace=apps/website run typecheck && npm --workspace=apps/admin run typecheck"
+  }
+}

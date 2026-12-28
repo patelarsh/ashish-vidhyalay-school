@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { DM_Sans, Noto_Sans_Gujarati, Noto_Sans_Devanagari } from "next/font/google";
+import "./globals.css";
+import { readStore } from "@/lib/store";
+import { LocaleProvider } from "@/components/LocaleProvider";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ScrollToTop } from "@/components/ScrollToTop";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+});
+
+const notoGujarati = Noto_Sans_Gujarati({
+  subsets: ["gujarati"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-gujarati",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-devanagari",
+});
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = readStore();
+  return {
+    title: `${settings.schoolName} | Official School Website`,
+    description: settings.tagline,
+  };
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const { settings } = readStore();
+
+  return (
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${notoGujarati.variable} ${notoDevanagari.variable}`}
+    >
+      <body className="flex min-h-screen flex-col font-sans antialiased">
+        <LocaleProvider>
+          <SiteHeader settings={settings} />
+          <main className="flex-1">{children}</main>
+          <SiteFooter settings={settings} />
+          <WhatsAppButton
+            number={settings.whatsappNumber}
+            schoolName={settings.schoolName}
+          />
+          <ScrollToTop />
+        </LocaleProvider>
+      </body>
+    </html>
+  );
+}
