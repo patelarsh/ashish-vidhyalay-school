@@ -9,6 +9,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { PagePreloader } from "@/components/PagePreloader";
 import { AdmissionFloatTab } from "@/components/AdmissionFloatTab";
+import { CallFloatButton } from "@/components/CallFloatButton";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -52,6 +53,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteHeader settings={settings} />
           <main className="flex-1">{children}</main>
           <SiteFooter settings={settings} />
+          <CallFloatButton
+            phone={settings.phone}
+            schoolName={settings.schoolName}
+          />
           <WhatsAppButton
             number={settings.whatsappNumber}
             schoolName={settings.schoolName}

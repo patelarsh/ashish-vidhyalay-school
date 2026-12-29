@@ -55,7 +55,7 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
                   {settings.schoolName}
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium tracking-wide text-white/80">
-                  Creativity · Collaboration · Confidence
+                  GSEB · Gujarati Medium · Est. 1983
                 </p>
               </div>
             </div>

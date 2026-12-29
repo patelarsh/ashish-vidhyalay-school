@@ -95,9 +95,9 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
         "Students build strong academic foundations alongside daily discipline, sports, and school activities across Primary, Secondary, and Higher Secondary streams.",
       cta: "Learn More",
       card1Title: "Bal-Vatika & Primary",
-      card1Sub: "(Gujarati Medium)",
+      card1Sub: "(GSEB · Gujarati Medium)",
       card2Title: "Secondary & Higher Sec.",
-      card2Sub: "(Science, Arts & Commerce)",
+      card2Sub: "(GSEB · Science, Arts & Commerce)",
       sessionLines: ["New", "Academic", "Session", "for"],
       cards: [
         { title: "Ashish Bal-Vatika", sub: "(Pre-Primary Wing)" },
@@ -109,7 +109,7 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
     },
     facts: [
       { value: "1983", label: "Year Established in Kesharpura" },
-      { value: "Gujarati", label: "Primary Medium of Instruction" },
+      { value: "GSEB", label: "Gujarati Medium Board" },
       { value: "Science", label: "Physics, Chemistry, Bio & Maths" },
       { value: "Arts & Com.", label: "Higher Secondary Streams" },
     ],
@@ -173,7 +173,7 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
         },
         {
           q: "Which medium and Higher Secondary streams are offered?",
-          a: "Ashish Vidhyalay is a Gujarati-medium school serving Primary, Secondary, and Higher Secondary levels. Higher Secondary offers Science (Physics, Chemistry, Biology, Mathematics) as well as Arts & Commerce.",
+          a: "Ashish Vidhyalay is a GSEB-affiliated Gujarati-medium school serving Primary, Secondary, and Higher Secondary levels. Higher Secondary offers Science (Physics, Chemistry, Biology, Mathematics) as well as Arts & Commerce.",
         },
         {
           q: "What documents are needed during admission verification?",
@@ -216,9 +216,9 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
         "પ્રાથમિક, માધ્યમિક અને ઉચ્ચતર માધ્યમિક વિભાગોમાં વિદ્યાર્થીઓ મજબૂત શૈક્ષણિક પાયાની સાથે શિસ્ત, રમતગમત અને શાળાકીય પ્રવૃત્તિઓમાં વિકાસ કરે છે.",
       cta: "વધુ જાણો",
       card1Title: "બાળ-વાટિકા અને પ્રાથમિક",
-      card1Sub: "(ગુજરાતી માધ્યમ)",
+      card1Sub: "(GSEB · ગુજરાતી માધ્યમ)",
       card2Title: "માધ્યમિક અને ઉચ્ચતર માધ્યમિક",
-      card2Sub: "(વિજ્ઞાન, આર્ટ્સ અને કોમર્સ)",
+      card2Sub: "(GSEB · વિજ્ઞાન, આર્ટ્સ અને કોમર્સ)",
       sessionLines: ["નવું", "શૈક્ષણિક", "સત્ર", "વર્ષ"],
       cards: [
         { title: "આશિષ બાળ-વાટિકા", sub: "(પૂર્વ-પ્રાથમિક વિભાગ)" },
@@ -230,7 +230,7 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
     },
     facts: [
       { value: "1983", label: "કેશરપુરામાં સ્થાપના વર્ષ" },
-      { value: "ગુજરાતી", label: "શિક્ષણનું મુખ્ય માધ્યમ" },
+      { value: "GSEB", label: "ગુજરાતી માધ્યમ બોર્ડ" },
       { value: "વિજ્ઞાન", label: "ફિઝિક્સ, કેમિસ્ટ્રી, બાયો અને ગણિત" },
       { value: "આર્ટ્સ/કોમ.", label: "ઉચ્ચતર માધ્યમિક પ્રવાહો" },
     ],
@@ -294,7 +294,7 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
         },
         {
           q: "કયું માધ્યમ અને ઉચ્ચતર માધ્યમિક પ્રવાહો ઉપલબ્ધ છે?",
-          a: "આશિષ વિદ્યાલય પ્રાથમિક, માધ્યમિક અને ઉચ્ચતર માધ્યમિક સ્તરે ગુજરાતી માધ્યમમાં શિક્ષણ આપે છે. ઉચ્ચતર માધ્યમિકમાં વિજ્ઞાન તેમજ આર્ટ્સ અને કોમર્સ પ્રવાહો ઉપલબ્ધ છે.",
+          a: "આશિષ વિદ્યાલય GSEB માન્ય ગુજરાતી માધ્યમ શાળા છે, જે પ્રાથમિક, માધ્યમિક અને ઉચ્ચતર માધ્યમિક સ્તરે શિક્ષણ આપે છે. ઉચ્ચતર માધ્યમિકમાં વિજ્ઞાન તેમજ આર્ટ્સ અને કોમર્સ પ્રવાહો ઉપલબ્ધ છે.",
         },
         {
           q: "પ્રવેશ ચકાસણી સમયે કયા દસ્તાવેજો જરૂરી છે?",
@@ -337,9 +337,9 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
         "प्राथमिक, माध्यमिक और उच्चतर माध्यमिक विभागों में विद्यार्थी मज़बूत शैक्षणिक नींव के साथ अनुशासन, खेल और विद्यालय गतिविधियों में आगे बढ़ते हैं।",
       cta: "और जानें",
       card1Title: "बाल-वाटिका और प्राथमिक",
-      card1Sub: "(गुजराती माध्यम)",
+      card1Sub: "(GSEB · गुजराती माध्यम)",
       card2Title: "माध्यमिक और उच्चतर माध्यमिक",
-      card2Sub: "(विज्ञान, कला और वाणिज्य)",
+      card2Sub: "(GSEB · विज्ञान, कला और वाणिज्य)",
       sessionLines: ["नया", "शैक्षणिक", "सत्र", "वर्ष"],
       cards: [
         { title: "आशिष बाल-वाटिका", sub: "(पूर्व-प्राथमिक विभाग)" },
@@ -351,7 +351,7 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
     },
     facts: [
       { value: "1983", label: "केशरपुरा में स्थापना वर्ष" },
-      { value: "गुजराती", label: "शिक्षा का मुख्य माध्यम" },
+      { value: "GSEB", label: "गुजराती माध्यम बोर्ड" },
       { value: "विज्ञान", label: "भौतिकी, रसायन, जीव व गणित" },
       { value: "कला/वाणिज्य", label: "उच्चतर माध्यमिक संकाय" },
     ],
@@ -415,7 +415,7 @@ export const HOME_I18N: Record<Locale, HomeDictionary> = {
         },
         {
           q: "कौन-सा माध्यम और उच्चतर माध्यमिक संकाय उपलब्ध हैं?",
-          a: "आशिष विद्यालय प्राथमिक, माध्यमिक और उच्चतर माध्यमिक स्तर पर गुजराती माध्यम में शिक्षा प्रदान करता है। उच्चतर माध्यमिक में विज्ञान तथा कला व वाणिज्य संकाय उपलब्ध हैं।",
+          a: "आशिष विद्यालय GSEB से संबद्ध गुजराती माध्यम विद्यालय है, जो प्राथमिक, माध्यमिक और उच्चतर माध्यमिक स्तर पर शिक्षा प्रदान करता है। उच्चतर माध्यमिक में विज्ञान तथा कला व वाणिज्य संकाय उपलब्ध हैं।",
         },
         {
           q: "प्रवेश सत्यापन के समय कौन-से दस्तावेज़ चाहिए?",

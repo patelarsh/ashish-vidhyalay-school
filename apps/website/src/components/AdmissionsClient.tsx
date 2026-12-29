@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { Phone } from "lucide-react";
+import { useRef, useState } from "react";
+import { Download, Phone, Trash2, Upload, User } from "lucide-react";
 import type { SchoolSettings, TransportRoutePublic } from "@school-os/shared-types";
 import { useLocale } from "@/components/LocaleProvider";
+import {
+  openPrintableAdmissionForm,
+  type AdmissionReceiptData,
+} from "@/lib/admission-pdf";
 
 const GRADES = [
   { value: "Bal-Vatika", en: "Bal-Vatika (Pre-Primary)", gu: "બાલવાટીકા", hi: "बालवाटिका" },
@@ -99,13 +103,53 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
   const isGu = formLang === "gu";
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [trackingResult, setTrackingResult] = useState<{
-    trackingCode: string;
-    studentName: string;
-    applyingForGrade: string;
-  } | null>(null);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const photoInputRef = useRef<HTMLInputElement | null>(null);
+  const [popupBlocked, setPopupBlocked] = useState(false);
+  const [trackingResult, setTrackingResult] = useState<AdmissionReceiptData | null>(null);
 
   const [form, setForm] = useState(INITIAL_FORM);
+
+  function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setPhotoError(
+        isGu
+          ? "ફક્ત JPG, PNG અથવા WEBP ફોટો પસંદ કરો."
+          : "Please select a JPG, PNG, or WEBP photo."
+      );
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setPhotoError(
+        isGu
+          ? "ફોટોની સાઈઝ 5 MB થી ઓછી હોવી જોઈએ."
+          : "Photo must be 5 MB or smaller."
+      );
+      return;
+    }
+    setPhotoError(null);
+    setPhotoFile(file);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setPhotoPreview(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearPhoto() {
+    setPhotoFile(null);
+    setPhotoPreview(null);
+    setPhotoError(null);
+    if (photoInputRef.current) {
+      photoInputRef.current.value = "";
+    }
+  }
 
   const [statusCode, setStatusCode] = useState("");
   const [checkingStatus, setCheckingStatus] = useState(false);
@@ -133,12 +177,34 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
     setSubmitting(true);
     setSubmitError(null);
     setTrackingResult(null);
+    setPopupBlocked(false);
 
     try {
+      let studentPhotoUrl = "";
+      if (photoFile) {
+        const fd = new FormData();
+        fd.append("file", photoFile);
+        const uploadRes = await fetch("/api/admissions/photo", {
+          method: "POST",
+          body: fd,
+        });
+        const uploadJson = await uploadRes.json();
+        if (!uploadRes.ok) {
+          setSubmitError(
+            uploadJson?.error?.message ||
+              (isGu
+                ? "વિદ્યાર્થીનો ફોટો અપલોડ થઈ શક્યો નથી."
+                : "Could not upload student photo. Please try another image.")
+          );
+          return;
+        }
+        studentPhotoUrl = uploadJson.url || "";
+      }
+
       const res = await fetch("/api/admissions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, studentPhotoUrl }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -241,32 +307,96 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
               </div>
             ) : trackingResult ? (
               <div className="mt-6 border border-[#1F4E4F]/25 bg-[#F0F6F6] p-6">
-                <p className="text-sm font-bold text-[#1F4E4F]">
-                  {isGu
-                    ? "એડમિશન ફોર્મ સફળતાપૂર્વક સબમિટ થયું છે!"
-                    : "Registration submitted successfully!"}
-                </p>
-                <p className="mt-2 text-sm text-[#4F5B5B]">
-                  {isGu
-                    ? "તમારી અરજીનું સ્ટેટસ જોવા માટે આ ટ્રેકિંગ કોડ સાચવી રાખો:"
-                    : "Save your tracking code to check admission status updates:"}
-                </p>
-                <p className="mt-3 font-mono text-2xl font-bold tracking-wide text-[#A31F19]">
-                  {trackingResult.trackingCode}
-                </p>
-                <p className="mt-2 text-xs text-[#4F5B5B]">
-                  Student: {trackingResult.studentName} ({trackingResult.applyingForGrade})
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTrackingResult(null);
-                    setForm(INITIAL_FORM);
-                  }}
-                  className="mt-5 min-h-[44px] border border-[#1F4E4F] bg-white px-5 text-sm font-semibold text-[#1F4E4F] hover:bg-[#1F4E4F] hover:text-white"
-                >
-                  Submit Another Registration
-                </button>
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <p className="text-sm font-bold text-[#1F4E4F]">
+                      {isGu
+                        ? "એડમિશન ફોર્મ સફળતાપૂર્વક સબમિટ થયું છે!"
+                        : "Registration submitted successfully!"}
+                    </p>
+                    <p className="mt-2 text-sm text-[#4F5B5B]">
+                      {isGu
+                        ? "તમારી અરજીનું સ્ટેટસ જોવા માટે આ ટ્રેકિંગ કોડ સાચવી રાખો:"
+                        : "Save your tracking code to check admission status updates:"}
+                    </p>
+                    <p className="mt-3 font-mono text-2xl font-bold tracking-wide text-[#A31F19]">
+                      {trackingResult.trackingCode}
+                    </p>
+                    <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-1.5 text-xs text-[#232323] sm:grid-cols-2">
+                      <div>
+                        <span className="font-semibold text-[#5A6565]">Student:</span>{" "}
+                        {trackingResult.studentName}
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#5A6565]">Standard:</span>{" "}
+                        {trackingResult.applyingForGrade}
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#5A6565]">DOB:</span>{" "}
+                        {trackingResult.dateOfBirth}
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#5A6565]">Mobile:</span>{" "}
+                        {trackingResult.guardianPhone}
+                      </div>
+                      <div className="sm:col-span-2">
+                        <span className="font-semibold text-[#5A6565]">Village / Address:</span>{" "}
+                        {trackingResult.address}
+                      </div>
+                    </dl>
+                  </div>
+
+                  {photoPreview && (
+                    <div className="h-28 w-24 shrink-0 overflow-hidden rounded border-2 border-[#1F4E4F] bg-white shadow-sm">
+                      <img
+                        src={photoPreview}
+                        alt={`${trackingResult.studentName} passport photo`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {popupBlocked && (
+                  <p className="mt-4 border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900" role="alert">
+                    {isGu
+                      ? "તમારા બ્રાઉઝરે પ્રિન્ટ વિન્ડો બ્લોક કરી છે. કૃપા કરીને પોપ-અપ્સ ચાલુ કરો અને ફરીથી Download પર ક્લિક કરો."
+                      : "Your browser blocked the print window. Please allow pop-ups for this site and click Download again."}
+                  </p>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const opened = openPrintableAdmissionForm(
+                        trackingResult,
+                        settings,
+                        photoPreview || undefined
+                      );
+                      setPopupBlocked(!opened);
+                    }}
+                    className="inline-flex min-h-[46px] items-center gap-2 bg-[#183D3E] px-6 text-sm font-bold text-[#F2C349] shadow-sm transition-colors hover:bg-[#A31F19] hover:text-white"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    {isGu
+                      ? "એડમિશન ફોર્મ ડાઉનલોડ કરો (PDF)"
+                      : "Download Admission Form (PDF)"}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTrackingResult(null);
+                      setForm(INITIAL_FORM);
+                      clearPhoto();
+                      setPopupBlocked(false);
+                    }}
+                    className="min-h-[46px] border border-[#1F4E4F] bg-white px-5 text-sm font-semibold text-[#1F4E4F] hover:bg-[#1F4E4F] hover:text-white"
+                  >
+                    {isGu ? "બીજું ફોર્મ ભરો" : "Submit Another Registration"}
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -278,6 +408,81 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                     {submitError}
                   </div>
                 )}
+
+                {/* 0. Student Passport Photo Upload */}
+                <div className="flex flex-col gap-4 border border-[#DCE2E2] bg-[#FAF8F5] p-4 sm:flex-row sm:items-center">
+                  <div className="flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden border-2 border-dashed border-[#1F4E4F]/40 bg-white">
+                    {photoPreview ? (
+                      <img
+                        src={photoPreview}
+                        alt="Student passport preview"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center gap-1 p-2 text-center text-[#5A6565]">
+                        <User className="h-7 w-7 text-[#1F4E4F]/60" aria-hidden="true" />
+                        <span className="text-[10px] font-semibold leading-tight">
+                          {isGu ? "પાસપોર્ટ ફોટો" : "Passport Photo"}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <label
+                      htmlFor="studentPhoto"
+                      className="block text-sm font-semibold text-[#232323]"
+                    >
+                      {isGu
+                        ? "વિદ્યાર્થીનો પાસપોર્ટ સાઈઝ ફોટો"
+                        : "Student Passport-Size Photo"}
+                    </label>
+                    <p className="mt-0.5 text-xs text-[#5A6565]">
+                      {isGu
+                        ? "JPG, PNG અથવા WEBP (મહત્તમ 5 MB). ડાઉનલોડ કરેલા ફોર્મમાં ફોટો આપમેળે આવશે."
+                        : "JPG, PNG, or WEBP (max 5 MB). Included automatically on your downloadable PDF form."}
+                    </p>
+                    <input
+                      ref={photoInputRef}
+                      id="studentPhoto"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={handlePhotoChange}
+                      className="sr-only"
+                    />
+                    <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => photoInputRef.current?.click()}
+                        className="inline-flex min-h-[38px] items-center gap-2 border border-[#1F4E4F] bg-white px-4 text-xs font-semibold text-[#1F4E4F] transition-colors hover:bg-[#1F4E4F] hover:text-white"
+                      >
+                        <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                        {photoPreview
+                          ? isGu
+                            ? "ફોટો બદલો"
+                            : "Change Photo"
+                          : isGu
+                            ? "ફોટો અપલોડ કરો"
+                            : "Upload Student Photo"}
+                      </button>
+                      {photoPreview && (
+                        <button
+                          type="button"
+                          onClick={clearPhoto}
+                          className="inline-flex min-h-[38px] items-center gap-1.5 border border-red-200 bg-white px-3 text-xs font-semibold text-red-700 hover:bg-red-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          {isGu ? "દૂર કરો" : "Remove"}
+                        </button>
+                      )}
+                    </div>
+                    {photoError && (
+                      <p className="mt-2 text-xs font-medium text-red-700" role="alert">
+                        {photoError}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
                 {/* 1. Standard / Stream */}
                 <div>

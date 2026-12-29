@@ -111,14 +111,14 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
             <Link
               href="/"
               aria-label={settings.schoolName}
-              className="pointer-events-auto flex shrink-0 items-center rounded-xl bg-white px-2.5 py-1.5 shadow-lg transition-transform hover:scale-[1.01] sm:px-3.5 sm:py-2"
+              className="pointer-events-auto flex shrink-0 items-center rounded-2xl bg-white px-3.5 py-2 shadow-xl ring-1 ring-black/5 transition-transform hover:scale-[1.01] sm:px-5 sm:py-2.5"
             >
               <img
                 src="/images/ashish-vidhyalay-lockup.png"
                 alt={`${settings.schoolName} | Shree Unnati Edu Trust`}
-                width={380}
-                height={88}
-                className="h-9 w-auto max-w-[180px] object-contain sm:h-11 sm:max-w-[240px] lg:h-12 lg:max-w-none"
+                width={420}
+                height={96}
+                className="h-10 w-auto max-w-[200px] object-contain sm:h-12 sm:max-w-[260px] lg:h-[60px] lg:max-w-none"
               />
             </Link>
 
@@ -126,23 +126,23 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
             <div className="pointer-events-auto flex items-center">
               <nav
                 aria-label="Quick navigation"
-                className="hidden items-center rounded-l-full border border-white/50 bg-[#183D3E]/85 py-3 pl-6 pr-8 text-[12px] font-semibold uppercase tracking-[0.1em] text-white shadow-lg backdrop-blur-md lg:flex"
+                className="hidden items-center rounded-l-full border border-white/50 bg-[#183D3E]/90 py-4 pl-8 pr-10 text-[13px] font-bold uppercase tracking-[0.11em] text-white shadow-xl backdrop-blur-md lg:flex"
               >
-                <Link href="/contact" className="px-4 transition-colors hover:text-[#F2C349]">
+                <Link href="/contact" className="px-5 transition-colors hover:text-[#F2C349]">
                   Contact
                 </Link>
                 <span className="h-4 w-px bg-white/30" aria-hidden="true" />
-                <Link href="/papers" className="px-4 transition-colors hover:text-[#F2C349]">
+                <Link href="/papers" className="px-5 transition-colors hover:text-[#F2C349]">
                   Exam Papers
                 </Link>
                 <span className="h-4 w-px bg-white/30" aria-hidden="true" />
-                <Link href="/results" className="px-4 transition-colors hover:text-[#F2C349]">
+                <Link href="/results" className="px-5 transition-colors hover:text-[#F2C349]">
                   Results
                 </Link>
                 <span className="h-4 w-px bg-white/30" aria-hidden="true" />
                 <Link
                   href="/admissions"
-                  className="px-4 text-[#F2C349] transition-colors hover:text-white"
+                  className="px-5 text-[#F2C349] transition-colors hover:text-white"
                 >
                   Admission {settings.academicYear}
                 </Link>
@@ -154,10 +154,10 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
                 aria-label="Open full navigation menu"
                 aria-expanded={mobileOpen}
                 aria-controls="home-more-drawer"
-                className="relative -ml-5 flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-full border-2 border-[#183D3E] bg-[#F2C349] text-[#141414] shadow-xl transition-transform hover:scale-105 sm:h-[64px] sm:w-[64px] lg:h-[70px] lg:w-[70px]"
+                className="relative -ml-5 flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-[#183D3E] bg-[#F2C349] text-[#141414] shadow-xl transition-transform hover:scale-105 sm:h-[68px] sm:w-[68px] lg:h-[78px] lg:w-[78px]"
               >
                 <Menu className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
-                <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.1em] leading-none">
+                <span className="mt-0.5 text-[9px] font-extrabold uppercase tracking-[0.12em] leading-none sm:text-[10px]">
                   More
                 </span>
               </button>
@@ -174,14 +174,14 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
           }`}
           aria-hidden={!scrolled || mobileOpen}
         >
-          <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[88px] lg:px-8">
+          <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[92px] lg:px-8">
             <Link href="/" className="flex min-w-0 shrink-0 items-center" aria-label={settings.schoolName}>
               <img
                 src="/images/ashish-vidhyalay-lockup.png"
                 alt={`${settings.schoolName} | Shree Unnati Edu Trust, Primary, Secondary & Higher Secondary`}
                 width={480}
                 height={110}
-                className="h-11 w-auto max-w-[220px] object-contain sm:h-12 sm:max-w-[280px] lg:h-[58px] lg:max-w-none"
+                className="h-11 w-auto max-w-[230px] object-contain sm:h-[52px] sm:max-w-[290px] lg:h-[62px] lg:max-w-none"
               />
             </Link>
 

@@ -171,14 +171,27 @@ export default function AdminAdmissionsPage() {
                 </p>
               ) : (
                 <div className="space-y-4">
-                  <div className="border-b border-canvas-border pb-3">
-                    <p className="font-mono text-xs text-forest">{selected.trackingCode}</p>
-                    <h2 className="mt-1 font-display text-2xl font-semibold text-ink">
-                      {selected.studentName}
-                    </h2>
-                    <p className="text-sm text-ink-muted">
-                      Applying for {selected.applyingForGrade} · DOB: {selected.dateOfBirth}
-                    </p>
+                  <div className="flex items-start justify-between gap-4 border-b border-canvas-border pb-3">
+                    <div>
+                      <p className="font-mono text-xs text-forest">{selected.trackingCode}</p>
+                      <h2 className="mt-1 font-display text-2xl font-semibold text-ink">
+                        {selected.studentName}
+                      </h2>
+                      <p className="text-sm text-ink-muted">
+                        Applying for {selected.applyingForGrade} · DOB: {selected.dateOfBirth}
+                      </p>
+                    </div>
+                    {selected.studentPhotoUrl && (
+                      <img
+                        src={
+                          selected.studentPhotoUrl.startsWith("http")
+                            ? selected.studentPhotoUrl
+                            : `http://localhost:3000${selected.studentPhotoUrl}`
+                        }
+                        alt={`${selected.studentName} photo`}
+                        className="h-24 w-20 shrink-0 rounded border border-canvas-border object-cover object-top"
+                      />
+                    )}
                   </div>
 
                   <dl className="space-y-2 text-sm">

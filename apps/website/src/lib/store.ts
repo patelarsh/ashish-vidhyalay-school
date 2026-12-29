@@ -52,7 +52,7 @@ function createInitialStore(): SchoolCmsStore {
       shortName: "Ashish Vidhyalay",
       tagline: "Creativity, Collaboration, and Confidence. Serving Kesharpura since 1983.",
       locationLabel: "Kesharpura, Idar, Gujarat · Est. 1983",
-      affiliationLabel: "Shri Unnati Education Trust · Gujarati Medium",
+      affiliationLabel: "GSEB · Shri Unnati Education Trust · Gujarati Medium",
       academicYear: "2026-27",
       admissionsOpen: true,
       admissionSessionLabel: "Admissions open for 2026-27",
@@ -63,13 +63,13 @@ function createInitialStore(): SchoolCmsStore {
       principalName: "Zulfikarali M. Rajpura",
       principalTitle: "Principal (B.Sc., M.Sc. Mathematics, M.A. Sociology)",
       principalMessage:
-        "Welcome to Ashish Vidhyalay, Kesharpura. Managed under Shri Unnati Education Trust and established in 1983, our school is committed to disciplined academics across Primary, Secondary, and Higher Secondary streams (Science, Arts, and Commerce), nurturing Creativity, Collaboration, and Confidence in every student.",
+        "Welcome to Ashish Vidhyalay, Kesharpura. Managed under Shri Unnati Education Trust and established in 1983, our GSEB school is committed to disciplined academics across Primary, Secondary, and Higher Secondary streams (Science, Arts, and Commerce), nurturing Creativity, Collaboration, and Confidence in every student.",
       missionStatement:
-        "To deliver disciplined Gujarati-medium education across Primary, Secondary, and Higher Secondary levels (Science, Arts, and Commerce), nurturing Creativity, Collaboration, and Confidence in every learner.",
+        "To deliver disciplined GSEB (Gujarat Secondary & Higher Secondary Education Board) Gujarati-medium education across Primary, Secondary, and Higher Secondary levels (Science, Arts, and Commerce), nurturing Creativity, Collaboration, and Confidence in every learner.",
       visionStatement:
         "To build a calm, accountable school environment in Kesharpura where students develop strong academic foundations, practical skills, and responsible citizenship.",
       aboutSummary:
-        "Managed by Shri Unnati Education Trust since 1983 in Kesharpura (Idar, Sabarkantha), Ashish Vidhyalay serves Primary, Secondary, and Higher Secondary students across Science, Arts, and Commerce.",
+        "A GSEB school managed by Shri Unnati Education Trust since 1983 in Kesharpura (Idar, Sabarkantha), Ashish Vidhyalay serves Primary, Secondary, and Higher Secondary students across Science, Arts, and Commerce.",
       primaryColor: "#265657",
       accentColor: "#B3221C",
       logoText: "AV",

@@ -25,6 +25,15 @@ const admissionSchema = z.object({
   address: z.string().trim().max(300).optional().default(""),
   transportRequired: z.boolean().default(false),
   preferredRouteCode: z.string().trim().max(30).optional().default(""),
+  studentPhotoUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .optional()
+    .default("")
+    .refine((v) => v === "" || v.startsWith("/uploads/admissions/"), {
+      message: "Invalid student photo URL.",
+    }),
   notes: z.string().trim().max(600).optional().default(""),
 });
 
@@ -91,6 +100,7 @@ export async function POST(req: Request) {
     address: resolvedAddress,
     transportRequired: data.transportRequired,
     preferredRouteCode: data.preferredRouteCode,
+    studentPhotoUrl: data.studentPhotoUrl || undefined,
     notes: data.notes,
     status: "PENDING" as const,
     adminNotes: "",
@@ -108,6 +118,15 @@ export async function POST(req: Request) {
         status: application.status,
         studentName: application.studentName,
         applyingForGrade: application.applyingForGrade,
+        dateOfBirth: application.dateOfBirth,
+        gender: application.gender,
+        guardianName: application.guardianName,
+        guardianPhone: application.guardianPhone,
+        address: application.address,
+        previousSchool: application.previousSchool,
+        transportRequired: application.transportRequired,
+        preferredRouteCode: application.preferredRouteCode,
+        studentPhotoUrl: application.studentPhotoUrl,
         submittedAt: application.submittedAt,
       },
     },

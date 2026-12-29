@@ -116,6 +116,7 @@ export interface AdmissionApplication {
   address: string;
   transportRequired: boolean;
   preferredRouteCode?: string;
+  studentPhotoUrl?: string;
   notes?: string;
   status: AdmissionStatus;
   adminNotes: string;

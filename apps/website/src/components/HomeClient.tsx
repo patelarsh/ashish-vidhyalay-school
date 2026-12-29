@@ -12,7 +12,6 @@ import {
   ClipboardList,
   FileText,
   Minus,
-  Phone,
   Plus,
 } from "lucide-react";
 import type {
@@ -206,7 +205,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
         <div className="relative w-full overflow-hidden rounded-[20px] bg-[#183D3E] shadow-lg sm:rounded-[28px] md:h-[calc(100svh-24px)] md:min-h-[500px]">
           {/* 1A. Mobile-Only Hero Carousel */}
           <section
-            className="relative aspect-[4/5] w-full overflow-hidden bg-[#183D3E] sm:aspect-[4/3] md:hidden"
+            className="relative aspect-[3/4] min-h-[540px] w-full overflow-hidden bg-[#183D3E] sm:aspect-[4/3] sm:min-h-[580px] md:hidden"
             aria-label="Mobile campus gallery slider"
           >
             {activeSlides.map((slide, idx) => {
@@ -287,7 +286,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
           />
 
           {/* Bottom-Left Animated Rotating Motto Headline */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-[66px] z-10 sm:bottom-[90px]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 sm:bottom-[104px]">
             <div className="w-full px-4 sm:px-6 lg:px-8">
               <div key={`${locale}-${headlineIdx}`} className="avk-hero-text-swap">
                 <p className="text-xl font-medium leading-tight tracking-tight text-white drop-shadow sm:text-3xl lg:text-[42px]">
@@ -300,63 +299,69 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
             </div>
           </div>
 
-          {/* Floating Bottom Bar: Call Button + White ● LIVE AVK Marquee + WhatsApp Button */}
-          <div className="absolute inset-x-0 bottom-3 z-20 px-4 sm:bottom-5 sm:px-6 lg:px-8">
-            <div className="flex w-full items-center gap-2.5 sm:gap-3.5">
-              {/* Circular Dark Call Button with Gold Ring */}
-              <a
-                href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                aria-label={`Call ${settings.schoolName}`}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#F2C349] bg-[#183D3E]/95 text-[#F2C349] shadow-lg transition-transform hover:scale-105 sm:h-12 sm:w-12"
-              >
-                <Phone className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-              </a>
-
-              {/* White Rounded Pill Live Ticker Bar */}
-              <div className="avk-marquee-wrap flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden rounded-full bg-white py-1.5 pl-2 pr-4 shadow-xl sm:py-2 sm:pl-2.5 sm:pr-6">
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#A31F19] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white sm:px-3.5 sm:text-[11px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
-                  LIVE AVK
-                </span>
-                <div className="min-w-0 flex-1 overflow-hidden">
-                  <div className="avk-marquee-track items-center gap-8">
-                    {[...notices, ...notices].length > 0 ? (
-                      [...notices, ...notices].map((n, i) => (
-                        <Link
-                          key={`mq-${n.id}-${i}`}
-                          href={`/notices/${n.id}`}
-                          className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[#183D3E] hover:text-[#A31F19] sm:text-sm"
-                        >
-                          <span>{n.title}</span>
-                          <span className="text-[#A31F19]" aria-hidden="true">•</span>
-                        </Link>
-                      ))
-                    ) : (
+          {/* Floating Bottom Bar: Desktop/Tablet ● LIVE AVK Marquee (Call & WhatsApp float globally on scroll) */}
+          <div className="absolute inset-x-0 bottom-5 z-20 hidden px-24 sm:block">
+            <div className="avk-marquee-wrap flex min-h-[56px] w-full items-center gap-4 overflow-hidden rounded-full bg-white py-2 pl-2.5 pr-7 shadow-2xl ring-1 ring-black/5">
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#A31F19] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.09em] text-white">
+                <span className="h-2 w-2 rounded-full bg-white" aria-hidden="true" />
+                LIVE AVK
+              </span>
+              <div className="min-w-0 flex-1 overflow-hidden">
+                <div className="avk-marquee-track items-center gap-10">
+                  {[...notices, ...notices].length > 0 ? (
+                    [...notices, ...notices].map((n, i) => (
                       <Link
-                        href="/admissions"
-                        className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[#183D3E] sm:text-sm"
+                        key={`mq-${n.id}-${i}`}
+                        href={`/notices/${n.id}`}
+                        className="inline-flex shrink-0 items-center gap-2.5 text-[16px] font-semibold text-[#183D3E] hover:text-[#A31F19]"
                       >
-                        <span>{settings.admissionSessionLabel}</span>
+                        <span>{n.title}</span>
+                        <span className="text-[#A31F19]" aria-hidden="true">•</span>
                       </Link>
-                    )}
-                  </div>
+                    ))
+                  ) : (
+                    <Link
+                      href="/admissions"
+                      className="inline-flex shrink-0 items-center gap-2.5 text-[16px] font-semibold text-[#183D3E]"
+                    >
+                      <span>{settings.admissionSessionLabel}</span>
+                    </Link>
+                  )}
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
 
-              {/* Circular WhatsApp Button */}
-              {settings.whatsappNumber && (
-                <a
-                  href={`https://wa.me/${settings.whatsappNumber.replace(/[^\d]/g, "")}?text=${encodeURIComponent(`Hello ${settings.schoolName}, I would like to inquire about admissions.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Chat with ${settings.schoolName} on WhatsApp`}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 sm:h-12 sm:w-12"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                  </svg>
-                </a>
-              )}
+        {/* Mobile Full-Width ● LIVE AVK News Marquee (sits cleanly below hero so it never overlaps poster text or floating buttons) */}
+        <div className="pt-2.5 sm:hidden">
+          <div className="avk-marquee-wrap flex min-h-[48px] w-full items-center gap-2.5 overflow-hidden rounded-full border border-[#183D3E]/12 bg-white py-1.5 pl-1.5 pr-4 shadow-[0_2px_12px_rgba(24,61,62,0.08)]">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#A31F19] px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.09em] text-white">
+              <span className="h-2 w-2 rounded-full bg-white" aria-hidden="true" />
+              LIVE AVK
+            </span>
+            <div className="min-w-0 flex-1 overflow-hidden">
+              <div className="avk-marquee-track items-center gap-8">
+                {[...notices, ...notices].length > 0 ? (
+                  [...notices, ...notices].map((n, i) => (
+                    <Link
+                      key={`mq-mob-${n.id}-${i}`}
+                      href={`/notices/${n.id}`}
+                      className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#183D3E] hover:text-[#A31F19]"
+                    >
+                      <span>{n.title}</span>
+                      <span className="text-[#A31F19]" aria-hidden="true">•</span>
+                    </Link>
+                  ))
+                ) : (
+                  <Link
+                    href="/admissions"
+                    className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#183D3E]"
+                  >
+                    <span>{settings.admissionSessionLabel}</span>
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -710,35 +715,41 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
       </section>
 
       {/* 5. Curriculum and Co-curricular — Elevated Asymmetric Heritage Crimson Band */}
-      <section className="bg-gradient-to-br from-[#A31F19] to-[#871712] py-16 text-white lg:py-24">
+      <section
+        className="bg-gradient-to-br from-[#A31F19] to-[#7D1611] py-16 text-white lg:py-24"
+        aria-labelledby="curriculum-heading"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-[13px] font-medium text-[#F7D7D5]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#F2C349]">
                 {h.curriculum.eyebrow}
               </p>
-              <h2 className="mt-2.5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-[44px]">
+              <h2
+                id="curriculum-heading"
+                className="mt-2.5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-[44px]"
+              >
                 {h.curriculum.heading}
               </h2>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-white/90">
+              <p className="mt-3.5 text-[15.5px] leading-relaxed text-white/90">
                 {h.curriculum.body}
               </p>
             </div>
             <Link
               href="/academics"
-              className="inline-flex shrink-0 items-center gap-2 border-b-2 border-white/80 pb-1 text-sm font-semibold text-white transition-colors hover:border-white"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-[#F2C349] hover:bg-[#F2C349] hover:text-[#141414] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349]"
             >
               {h.curriculum.cta}
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* 4-column asymmetric layout: 2 tall framed photo cards + (Session block + 5 white interactive cards) */}
-          <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* 4-column asymmetric layout: 2 tall framed photo cards + balanced 2x3 interactive grid */}
+          <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
             {/* Tall Photo Card 1 */}
             <Link
               href="/academics#primary"
-              className="group relative overflow-hidden rounded-[20px] bg-black ring-1 ring-white/15 shadow-md lg:col-span-3"
+              className="group relative min-h-[360px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] lg:col-span-3 lg:min-h-[420px]"
             >
               <img
                 src="/images/bal-vatika.jpg"
@@ -746,19 +757,34 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                 width={500}
                 height={760}
                 loading="lazy"
-                className="h-[380px] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04] lg:h-full"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <h3 className="text-lg font-bold text-white">{h.curriculum.card1Title}</h3>
-                <p className="mt-0.5 text-xs text-white/85">{h.curriculum.card1Sub}</p>
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
+                aria-hidden="true"
+              />
+              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-[#183D3E] shadow-sm">
+                Bal-Vatika – Std 8
+              </span>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                <div>
+                  <h3 className="text-lg font-bold leading-snug text-white">
+                    {h.curriculum.card1Title}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-medium text-white/85">
+                    {h.curriculum.card1Sub}
+                  </p>
+                </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#F2C349] group-hover:text-[#141414]">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
             </Link>
 
             {/* Tall Photo Card 2 */}
             <Link
               href="/academics#secondary"
-              className="group relative overflow-hidden rounded-[20px] bg-black ring-1 ring-white/15 shadow-md lg:col-span-3"
+              className="group relative min-h-[360px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] lg:col-span-3 lg:min-h-[420px]"
             >
               <img
                 src="/images/science-lab.jpg"
@@ -766,32 +792,55 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                 width={500}
                 height={760}
                 loading="lazy"
-                className="h-[380px] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04] lg:h-full"
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <h3 className="text-lg font-bold text-white">{h.curriculum.card2Title}</h3>
-                <p className="mt-0.5 text-xs text-white/85">{h.curriculum.card2Sub}</p>
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
+                aria-hidden="true"
+              />
+              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-[#183D3E] shadow-sm">
+                Std 9 – 12
+              </span>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                <div>
+                  <h3 className="text-lg font-bold leading-snug text-white">
+                    {h.curriculum.card2Title}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-medium text-white/85">
+                    {h.curriculum.card2Sub}
+                  </p>
+                </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#F2C349] group-hover:text-[#141414]">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
             </Link>
 
-            {/* Right 2x3 Sub-Grid: Balanced Session Title + 5 Interactive White Cards */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
-              <div className="flex flex-col justify-center border-l-2 border-[#F2C349] pl-5 py-2">
-                <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#F2C349]">
-                  {locale === "gu"
-                    ? "પ્રવેશ શરૂ"
-                    : locale === "hi"
-                      ? "प्रवेश प्रारंभ"
-                      : "Admissions Open"}
-                </span>
-                <h3 className="mt-2 text-3xl font-bold leading-[1.12] tracking-tight text-white">
-                  {h.curriculum.sessionLines[0]} {h.curriculum.sessionLines[1]}
-                  <br />
-                  {h.curriculum.sessionLines[2]} {h.curriculum.sessionLines[3]}
-                  <br />
-                  {settings.academicYear}
-                </h3>
+            {/* Right 2x3 Sub-Grid: Balanced Admissions Card + 5 Interactive Editorial Wing Cards */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6 lg:gap-5">
+              <div className="flex min-h-[168px] flex-col justify-between rounded-[22px] border border-white/20 bg-black/20 p-6 shadow-inner backdrop-blur-xs">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#F2C349]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F2C349]" aria-hidden="true" />
+                    {locale === "gu"
+                      ? "પ્રવેશ શરૂ"
+                      : locale === "hi"
+                        ? "प्रवेश प्रारंभ"
+                        : "Admissions Open"}
+                  </span>
+                  <h3 className="mt-2.5 text-2xl font-bold leading-[1.15] tracking-tight text-white">
+                    {h.curriculum.sessionLines[0]} {h.curriculum.sessionLines[1]}{" "}
+                    {h.curriculum.sessionLines[2]} {h.curriculum.sessionLines[3]}{" "}
+                    <span className="text-[#F2C349]">{settings.academicYear}</span>
+                  </h3>
+                </div>
+                <Link
+                  href="/admissions"
+                  className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#F2C349] px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] text-[#141414] shadow-sm transition-transform duration-150 hover:scale-[1.02] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {locale === "gu" ? "અરજી કરો" : locale === "hi" ? "आवेदन करें" : "Apply Now"}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
 
               {h.curriculum.cards.map((card, idx) => {
@@ -806,12 +855,23 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   <Link
                     key={card.title}
                     href={sectionHashes[idx] || "/academics"}
-                    className="group flex min-h-[158px] flex-col items-center justify-center rounded-[20px] border-t-[3px] border-transparent bg-white p-6 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2C349] hover:shadow-lg"
+                    className="group flex min-h-[168px] flex-col justify-between rounded-[22px] bg-white p-6 text-left shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] motion-reduce:transition-none"
                   >
-                    <p className="text-[17px] font-bold text-[#1F4E4F] transition-colors group-hover:text-[#A31F19]">
-                      {card.title}
-                    </p>
-                    <p className="mt-1.5 text-xs font-medium text-[#5A6565]">{card.sub}</p>
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="text-[11px] font-bold tracking-[0.14em] text-[#A31F19] tabular-nums">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4F6F6] text-[#183D3E] transition-colors duration-200 group-hover:bg-[#183D3E] group-hover:text-[#F2C349]">
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+
+                    <div className="mt-4">
+                      <p className="text-[18px] font-bold leading-snug tracking-tight text-[#183D3E] transition-colors group-hover:text-[#A31F19]">
+                        {card.title}
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-[#5A6565]">{card.sub}</p>
+                    </div>
                   </Link>
                 );
               })}
