@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 export function WhatsAppButton({
   number,
   schoolName,
@@ -7,6 +9,9 @@ export function WhatsAppButton({
   number?: string;
   schoolName: string;
 }) {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   const digits = (number || "").replace(/[^\d]/g, "");
   if (!digits) return null;
 

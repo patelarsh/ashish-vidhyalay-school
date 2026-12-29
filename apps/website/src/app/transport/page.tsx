@@ -21,15 +21,15 @@ export default function TransportPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="mb-10 flex items-start gap-3 rounded-xl border border-forest/20 bg-forest-tint p-5 text-sm text-forest">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <div className="mb-10 flex items-start gap-3 rounded-[20px] border border-[#1F4E4F]/20 bg-[#F0F6F6] p-5 text-sm text-[#1F4E4F]">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#A31F19]" aria-hidden="true" />
             <p>
               For child safety and privacy, this public page displays route codes and stop names only. Transport fees are billed separately from school tuition fees, and student boarding records remain private inside the authenticated Family App.
             </p>
           </div>
 
           {routes.length === 0 ? (
-            <div className="rounded-xl border border-parchment-border bg-[#FAF8F5] p-8 text-sm text-ink-muted">
+            <div className="rounded-[20px] border border-[#DCE2E2] bg-[#FAF8F5] p-8 text-sm text-[#4F5B5B]">
               No active bus routes are published yet. Add routes from Admin Panel &gt; Transport Routes.
             </div>
           ) : (
@@ -37,30 +37,30 @@ export default function TransportPage() {
               {routes.map((route) => (
                 <section
                   key={route.id}
-                  className="rounded-2xl border border-parchment-border bg-[#FAF8F5] p-6"
+                  className="rounded-[20px] border border-[#DCE2E2] bg-[#FAF8F5] p-6 shadow-sm"
                 >
-                  <div className="flex items-baseline justify-between gap-4 border-b border-parchment-border pb-4">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-[#DCE2E2] pb-4">
                     <div>
-                      <span className="font-mono text-xs font-semibold text-ochre-dark">
+                      <span className="font-mono text-xs font-bold text-[#A31F19]">
                         {route.code}
                       </span>
-                      <h2 className="font-display text-2xl font-semibold text-ink">
+                      <h2 className="mt-0.5 text-2xl font-bold text-[#1F4E4F]">
                         {route.name}
                       </h2>
                     </div>
-                    <div className="text-right text-xs tabular-nums text-ink-muted">
+                    <div className="text-right text-xs tabular-nums text-[#4F5B5B]">
                       <p>Morning: {route.morningStart}</p>
                       <p>Afternoon: {route.afternoonDeparture}</p>
                     </div>
                   </div>
 
-                  <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-subtle">
+                  <h3 className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#5A6565]">
                     Stops ({route.stops.length})
                   </h3>
-                  <ol className="mt-3 space-y-2 text-sm text-ink">
+                  <ol className="mt-3 space-y-2.5 text-sm text-[#232323]">
                     {route.stops.map((stop, idx) => (
                       <li key={`${route.id}-${idx}`} className="flex items-center gap-3">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest text-xs font-medium tabular-nums text-white">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#183D3E] text-xs font-semibold tabular-nums text-[#F2C349]">
                           {idx + 1}
                         </span>
                         <span>{stop}</span>

@@ -8,11 +8,12 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1F4E4F] text-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Quick Links Row with inset hairline divider */}
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-white/15 py-6 text-[13.5px]">
-          <span className="font-semibold text-white">Quick Links</span>
+    <div className="bg-white px-2 pt-3 sm:px-3 sm:pt-4">
+      <footer className="overflow-hidden rounded-t-[20px] bg-[#183D3E] text-white shadow-lg sm:rounded-t-[28px]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Top Quick Links Row with inset hairline divider */}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-white/15 py-6 text-[13.5px]">
+            <span className="font-bold uppercase tracking-[0.08em] text-[#F2C349]">Quick Links</span>
           <Link href="/about" className="text-white/85 transition-colors hover:text-white hover:underline">
             Who We Are
           </Link>
@@ -40,7 +41,7 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
           {/* Column 1: Logo Lockup & Verified Contact */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-sm bg-white p-1.5">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-md">
                 <img
                   src="/images/ashish-vidhyalay-logo.png"
                   alt={`${settings.schoolName} crest`}
@@ -146,8 +147,18 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
                 </Link>
               </li>
               <li>
-                <Link href="/academics" className="hover:text-white hover:underline">
+                <Link href="/academics#arts-commerce" className="hover:text-white hover:underline">
                   Arts &amp; Commerce
+                </Link>
+              </li>
+              <li>
+                <Link href="/papers" className="hover:text-white hover:underline">
+                  Old Exam Papers
+                </Link>
+              </li>
+              <li>
+                <Link href="/results" className="hover:text-white hover:underline">
+                  Exam Results
                 </Link>
               </li>
             </ul>
@@ -215,22 +226,23 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
       </div>
 
       {/* Bottom Copyright Strip */}
-      <div className="border-t border-white/15 bg-[#194041]">
+      <div className="border-t border-white/15 bg-[#123031]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 pr-16 text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pr-20 lg:px-8 lg:pr-24">
           <p>
             © {year} {settings.schoolName}
           </p>
           <div className="flex items-center gap-3">
-            <Link href="/about" className="hover:text-white hover:underline">
+            <Link href="/about" className="hover:text-[#F2C349] hover:underline">
               About
             </Link>
             <span aria-hidden="true">•</span>
-            <Link href="/contact" className="hover:text-white hover:underline">
+            <Link href="/contact" className="hover:text-[#F2C349] hover:underline">
               Contact
             </Link>
           </div>
         </div>
       </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

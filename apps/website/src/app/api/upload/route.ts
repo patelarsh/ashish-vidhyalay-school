@@ -12,6 +12,7 @@ const ALLOWED_EXT: Record<string, string> = {
   "image/webp": ".webp",
   "image/gif": ".gif",
   "image/avif": ".avif",
+  "application/pdf": ".pdf",
 };
 
 export async function POST(req: Request) {
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     const file = formData.get("file");
     if (!(file instanceof File)) {
       return NextResponse.json(
-        { error: { code: "NO_FILE", message: "Select an image file to upload." } },
+        { error: { code: "NO_FILE", message: "Select a file to upload." } },
         { status: 400 }
       );
     }
@@ -31,7 +32,12 @@ export async function POST(req: Request) {
     const ext = ALLOWED_EXT[file.type];
     if (!ext) {
       return NextResponse.json(
-        { error: { code: "UNSUPPORTED_TYPE", message: "Only JPG, PNG, WEBP, GIF, or AVIF images are allowed." } },
+        {
+          error: {
+            code: "UNSUPPORTED_TYPE",
+            message: "Only PDF, JPG, PNG, WEBP, GIF, or AVIF files are allowed.",
+          },
+        },
         { status: 400 }
       );
     }

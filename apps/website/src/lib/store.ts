@@ -74,9 +74,9 @@ function createInitialStore(): SchoolCmsStore {
       accentColor: "#B3221C",
       logoText: "AV",
       whatsappNumber: "919426032450",
-      facebookUrl: "",
-      instagramUrl: "",
-      youtubeUrl: "",
+      facebookUrl: "https://www.facebook.com/ashish.vidhyalay",
+      instagramUrl: "https://instagram.com/ashishvidhyalay.786",
+      youtubeUrl: "https://youtube.com/@ashishvidhyalay",
       updatedAt: now,
     },
     slides: DEFAULT_SLIDES.map((s) => ({ id: crypto.randomUUID(), ...s })),
@@ -354,6 +354,9 @@ function createInitialStore(): SchoolCmsStore {
         isPublished: true,
       },
     ],
+    papers: [],
+    results: [],
+    resultSheets: [],
     routes: [
       {
         id: crypto.randomUUID(),
@@ -393,8 +396,24 @@ export function readStore(): SchoolCmsStore {
   ensureStoreFile();
   const raw = fs.readFileSync(STORE_PATH, "utf8");
   const parsed = JSON.parse(raw) as Partial<SchoolCmsStore>;
+  let dirty = false;
   if (!Array.isArray(parsed.slides)) {
     parsed.slides = DEFAULT_SLIDES.map((s) => ({ id: crypto.randomUUID(), ...s }));
+    dirty = true;
+  }
+  if (!Array.isArray(parsed.papers)) {
+    parsed.papers = [];
+    dirty = true;
+  }
+  if (!Array.isArray(parsed.results)) {
+    parsed.results = [];
+    dirty = true;
+  }
+  if (!Array.isArray(parsed.resultSheets)) {
+    parsed.resultSheets = [];
+    dirty = true;
+  }
+  if (dirty) {
     fs.writeFileSync(STORE_PATH, JSON.stringify(parsed, null, 2), "utf8");
   }
   return parsed as SchoolCmsStore;

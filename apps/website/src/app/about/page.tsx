@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 const MISSION_PILLARS = [
   "Pursuit of excellence in academics, games and sports, co-curricular activities, and human values.",
-  "Development of personality — instilling self-reliance, courage, self-confidence, and self-esteem.",
+  "Development of personality, instilling self-reliance, courage, self-confidence, and self-esteem.",
   "Nurturing physically, mentally, and spiritually balanced citizens with a deep sense of patriotism.",
   "Encouraging a lifelong desire for learning alongside independent thinking, critical analysis, and intellectual humility.",
   "Helping students live with clarity of thought, harmony in nature, and appreciation for freedom and beauty.",
@@ -54,7 +54,7 @@ export default function AboutPage() {
               {settings.aboutSummary}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-[#4F5B5B]">
-              Founded with Dr. Abdul Raheman&apos;s contribution of ancestral land and funds so rural families could access primary, secondary, and higher secondary education on a single campus, Ashish Vidhyalay places strong emphasis on girls&apos; education—with 50% of students being girls.
+              Founded with Dr. Abdul Raheman&apos;s contribution of ancestral land and funds so rural families could access primary, secondary, and higher secondary education on a single campus, Ashish Vidhyalay places strong emphasis on girls&apos; education, with 50% of students being girls.
             </p>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="border border-[#DCE2E2] bg-[#FAF8F5] p-6">
@@ -69,7 +69,7 @@ export default function AboutPage() {
                   &ldquo;Rooted to culture and committed to success.&rdquo;
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#4F5B5B]">
-                  We believe a happy child is a successful one—providing a welcoming, safe, and supportive environment where everyone is equal and every achievement is celebrated.
+                  We believe a happy child is a successful one, providing a welcoming, safe, and supportive environment where everyone is equal and every achievement is celebrated.
                 </p>
               </div>
             </div>

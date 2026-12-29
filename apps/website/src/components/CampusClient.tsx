@@ -32,11 +32,12 @@ export function CampusClient({ items }: { items: GalleryItem[] }) {
               <button
                 key={cat}
                 type="button"
+                aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[40px] rounded-md px-4 text-sm font-medium transition-colors ${
+                className={`min-h-[40px] rounded-full px-5 text-sm font-semibold transition-colors ${
                   selectedCategory === cat
-                    ? "bg-forest text-white"
-                    : "border border-parchment-border bg-[#FAF8F5] text-ink-muted hover:border-forest hover:text-forest"
+                    ? "bg-[#183D3E] text-[#F2C349]"
+                    : "border border-[#DCE2E2] bg-[#FAF8F5] text-[#4F5B5B] hover:border-[#1F4E4F] hover:text-[#1F4E4F]"
                 }`}
               >
                 {cat}
@@ -46,7 +47,7 @@ export function CampusClient({ items }: { items: GalleryItem[] }) {
         )}
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-parchment-border bg-[#FAF8F5] p-8 text-sm text-ink-muted">
+          <div className="rounded-[20px] border border-[#DCE2E2] bg-[#FAF8F5] p-8 text-sm text-[#4F5B5B]">
             No gallery items published for this category yet.
           </div>
         ) : (
@@ -56,9 +57,9 @@ export function CampusClient({ items }: { items: GalleryItem[] }) {
                 key={item.id}
                 type="button"
                 onClick={() => setLightbox(item)}
-                className="group relative overflow-hidden rounded-2xl border border-parchment-border bg-forest-dark text-left"
+                className="group relative overflow-hidden rounded-[20px] border border-[#DCE2E2] bg-[#183D3E] text-left shadow-sm transition-shadow hover:shadow-lg"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-parchment-warm">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#ECEFEF]">
                   {item.imageUrl ? (
                     <img
                       src={item.imageUrl}
@@ -69,17 +70,17 @@ export function CampusClient({ items }: { items: GalleryItem[] }) {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xs text-ink-subtle">
+                    <div className="flex h-full w-full items-center justify-center text-xs text-[#6B7676]">
                       Add photo URL in Admin Panel
                     </div>
                   )}
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#132C2D]/90 via-[#132C2D]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#123031]/90 via-[#123031]/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-[#F4D6D4]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F2C349]">
                     {item.category} · {item.eventDate}
                   </p>
-                  <h2 className="mt-1 font-display text-xl font-semibold">{item.title}</h2>
+                  <h2 className="mt-1 text-xl font-bold">{item.title}</h2>
                 </div>
               </button>
             ))}
@@ -90,21 +91,21 @@ export function CampusClient({ items }: { items: GalleryItem[] }) {
       {/* Lightbox Modal */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#132C2D]/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#123031]/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.title}
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-xl"
+            className="relative w-full max-w-4xl overflow-hidden rounded-[24px] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightbox(null)}
               aria-label="Close image preview"
-              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-ink shadow hover:bg-ochre hover:text-white"
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#183D3E] shadow hover:bg-[#A31F19] hover:text-white"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -112,17 +113,17 @@ export function CampusClient({ items }: { items: GalleryItem[] }) {
               <img
                 src={lightbox.imageUrl}
                 alt={lightbox.title}
-                className="max-h-[70vh] w-full bg-forest-dark object-contain"
+                className="max-h-[70vh] w-full bg-[#183D3E] object-contain"
               />
             )}
             <div className="p-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-ochre-dark">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#A31F19]">
                 {lightbox.category} · {lightbox.eventDate}
               </p>
-              <h3 className="mt-1 font-display text-2xl font-semibold text-ink">
+              <h3 className="mt-1 text-2xl font-bold text-[#1F4E4F]">
                 {lightbox.title}
               </h3>
-              <p className="mt-1.5 text-sm text-ink-muted">{lightbox.caption}</p>
+              <p className="mt-1.5 text-sm text-[#4F5B5B]">{lightbox.caption}</p>
             </div>
           </div>
         </div>

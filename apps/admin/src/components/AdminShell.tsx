@@ -18,6 +18,8 @@ import {
   X,
   ExternalLink,
   SlidersHorizontal,
+  FileText,
+  Award,
 } from "lucide-react";
 
 const NAV_GROUPS = [
@@ -37,6 +39,8 @@ const NAV_GROUPS = [
       { href: "/events", label: "Events", icon: Calendar },
       { href: "/faculty", label: "Faculty", icon: Users },
       { href: "/gallery", label: "Gallery", icon: Images },
+      { href: "/papers", label: "Exam Papers", icon: FileText },
+      { href: "/results", label: "Results", icon: Award },
       { href: "/routes", label: "Transport Routes", icon: Bus },
     ],
   },

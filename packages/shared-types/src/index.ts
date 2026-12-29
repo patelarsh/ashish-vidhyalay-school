@@ -134,6 +134,50 @@ export interface ContactInquiry {
   createdAt: string;
 }
 
+export type ExamType = "BOARD" | "ANNUAL" | "FIRST_TERM" | "SECOND_TERM" | "UNIT_TEST";
+
+export interface ExamPaper {
+  id: string;
+  title: string;
+  standard: string;
+  subject: string;
+  year: string;
+  examType: ExamType;
+  fileUrl: string;
+  fileName: string;
+  isPublished: boolean;
+  uploadedAt: string;
+}
+
+export interface ResultRecord {
+  id: string;
+  rollNo: string;
+  studentName: string;
+  standard: string;
+  examName: string;
+  year: string;
+  marksObtained: number;
+  totalMarks: number;
+  percentage: number;
+  grade: string;
+  status: "PASS" | "FAIL" | "ABSENT";
+  remarks?: string;
+  marksheetUrl?: string;
+  isPublished: boolean;
+  createdAt: string;
+}
+
+export interface ResultSheet {
+  id: string;
+  title: string;
+  standard: string;
+  year: string;
+  fileUrl: string;
+  fileName: string;
+  isPublished: boolean;
+  uploadedAt: string;
+}
+
 export interface SchoolCmsStore {
   settings: SchoolSettings;
   slides: HeroSlide[];
@@ -141,6 +185,9 @@ export interface SchoolCmsStore {
   events: EventItem[];
   faculty: FacultyMember[];
   gallery: GalleryItem[];
+  papers: ExamPaper[];
+  results: ResultRecord[];
+  resultSheets: ResultSheet[];
   routes: TransportRoutePublic[];
   admissions: AdmissionApplication[];
   inquiries: ContactInquiry[];

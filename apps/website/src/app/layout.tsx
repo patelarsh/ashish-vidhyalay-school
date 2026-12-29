@@ -7,6 +7,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { PagePreloader } from "@/components/PagePreloader";
+import { AdmissionFloatTab } from "@/components/AdmissionFloatTab";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -46,12 +48,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <LocaleProvider>
+          <PagePreloader schoolName={settings.schoolName} />
           <SiteHeader settings={settings} />
           <main className="flex-1">{children}</main>
           <SiteFooter settings={settings} />
           <WhatsAppButton
             number={settings.whatsappNumber}
             schoolName={settings.schoolName}
+          />
+          <AdmissionFloatTab
+            academicYear={settings.academicYear}
+            isOpen={settings.admissionsOpen}
           />
           <ScrollToTop />
         </LocaleProvider>

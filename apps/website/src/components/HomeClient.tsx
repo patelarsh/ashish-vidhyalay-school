@@ -2,7 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  Bell,
+  Bus,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  FileText,
+  Minus,
+  Phone,
+  Plus,
+} from "lucide-react";
 import type {
   EventItem,
   HeroSlide,
@@ -102,8 +114,39 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
   const [infraPaused, setInfraPaused] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [headlineIdx, setHeadlineIdx] = useState(0);
 
   const safeHeroIdx = heroIdx % activeSlides.length;
+
+  const HERO_PHRASES = {
+    en: [
+      { top: "Rooted in Culture", accent: "Excellence" },
+      { top: "Nurturing Minds With", accent: "Creativity" },
+      { top: "Growing Together In", accent: "Collaboration" },
+      { top: "Shaping Futures With", accent: "Confidence" },
+    ],
+    gu: [
+      { top: "સંસ્કાર સાથે શિક્ષણ", accent: "શ્રેષ્ઠતા" },
+      { top: "વિચારોને નવી દિશા", accent: "સર્જનાત્મકતા" },
+      { top: "સાથે મળીને પ્રગતિ", accent: "સહકાર" },
+      { top: "ઉજ્જવળ ભવિષ્ય માટે", accent: "આત્મવિશ્વાસ" },
+    ],
+    hi: [
+      { top: "संस्कार के साथ शिक्षा", accent: "उत्कृष्टता" },
+      { top: "नई सोच के साथ", accent: "रचनात्मकता" },
+      { top: "साथ मिलकर प्रगति", accent: "सहयोग" },
+      { top: "उज्ज्वल भविष्य के लिए", accent: "आत्मविश्वास" },
+    ],
+  }[locale];
+
+  const activePhrase = HERO_PHRASES[headlineIdx % HERO_PHRASES.length];
+
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      setHeadlineIdx((prev) => (prev + 1) % 4);
+    }, 3800);
+    return () => window.clearInterval(t);
+  }, []);
 
   useEffect(() => {
     if (heroPaused || activeSlides.length <= 1) return;
@@ -158,225 +201,335 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
 
   return (
     <div>
-      {/* 1A. Mobile-Only Pure Image Hero Carousel (matches exact natural image size — zero cropping) */}
-      <section
-        className="relative w-full overflow-hidden bg-[#183D3E] md:hidden"
-        aria-label="Mobile campus gallery slider"
-      >
-        {activeSlides.map((slide, idx) => {
-          const active = idx === safeHeroIdx;
-          const mobileSrc = slide.mobileImageUrl || slide.desktopImageUrl;
-          return (
-            <img
-              key={`mob-${slide.id}`}
-              src={mobileSrc}
-              alt={slide.alt}
-              width={800}
-              height={600}
-              fetchPriority={idx === 0 ? "high" : "auto"}
-              className={`block w-full transition-opacity duration-700 ${
-                active
-                  ? "relative z-[1] h-auto opacity-100"
-                  : "pointer-events-none absolute inset-0 h-full object-contain opacity-0"
-              }`}
-            />
-          );
-        })}
-
-        {activeSlides.length > 1 && (
-          <>
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() =>
-                setHeroIdx((prev) => (prev - 1 + activeSlides.length) % activeSlides.length)
-              }
-              className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-[2px] transition-colors hover:bg-black/75"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() => setHeroIdx((prev) => (prev + 1) % activeSlides.length)}
-              className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-[2px] transition-colors hover:bg-black/75"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <div
-              className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 backdrop-blur-sm"
-              role="tablist"
-              aria-label="Mobile hero slides"
-            >
-              {activeSlides.map((slide, idx) => (
-                <button
-                  key={`mob-dot-${slide.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === safeHeroIdx}
-                  aria-label={`Slide ${idx + 1}`}
-                  onClick={() => setHeroIdx(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === safeHeroIdx
-                      ? "w-6 bg-[#A31F19]"
-                      : "w-2 bg-white/70 hover:bg-white"
+      {/* 1. Signature Framed Hero Card (Mody-Inspired: White Frame + Rounded Corners + Full Viewport Fit) */}
+      <div className="bg-white p-2 sm:p-3">
+        <div className="relative w-full overflow-hidden rounded-[20px] bg-[#183D3E] shadow-lg sm:rounded-[28px] md:h-[calc(100svh-24px)] md:min-h-[500px]">
+          {/* 1A. Mobile-Only Hero Carousel */}
+          <section
+            className="relative aspect-[4/5] w-full overflow-hidden bg-[#183D3E] sm:aspect-[4/3] md:hidden"
+            aria-label="Mobile campus gallery slider"
+          >
+            {activeSlides.map((slide, idx) => {
+              const active = idx === safeHeroIdx;
+              const mobileSrc = slide.mobileImageUrl || slide.desktopImageUrl;
+              return (
+                <img
+                  key={`mob-${slide.id}`}
+                  src={mobileSrc}
+                  alt={slide.alt}
+                  width={800}
+                  height={600}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+                    active ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 />
-              ))}
-            </div>
-          </>
-        )}
-      </section>
+              );
+            })}
+          </section>
 
-      {/* 1B. Desktop-Only Pure Image Hero Carousel (matches exact natural image size — zero cropping) */}
-      <section
-        className="group relative hidden w-full overflow-hidden bg-[#183D3E] md:block"
-        aria-label="Campus gallery slider"
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
-      >
-        {activeSlides.map((slide, idx) => {
-          const active = idx === safeHeroIdx;
-          return (
-            <img
-              key={slide.id}
-              src={slide.desktopImageUrl}
-              alt={slide.alt}
-              width={1600}
-              height={900}
-              fetchPriority={idx === 0 ? "high" : "auto"}
-              className={`block w-full transition-opacity duration-700 ${
-                active
-                  ? "relative z-[1] h-auto opacity-100"
-                  : "pointer-events-none absolute inset-0 h-full object-contain opacity-0"
-              }`}
-            />
-          );
-        })}
-
-        {activeSlides.length > 1 && (
-          <>
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() =>
-                setHeroIdx((prev) => (prev - 1 + activeSlides.length) % activeSlides.length)
-              }
-              className="absolute left-5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-[2px] transition-colors hover:bg-black/75"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() => setHeroIdx((prev) => (prev + 1) % activeSlides.length)}
-              className="absolute right-5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-[2px] transition-colors hover:bg-black/75"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
-
-            <div
-              className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/55 px-3.5 py-2 backdrop-blur-sm"
-              role="tablist"
-              aria-label="Hero slides"
-            >
-              {activeSlides.map((slide, idx) => (
-                <button
+          {/* 1B. Desktop-Only Admin-Managed Photo Hero Slider (zero video buttons, instant load) */}
+          <section
+            className="group relative hidden h-full w-full overflow-hidden bg-[#183D3E] md:block"
+            aria-label="Campus gallery slider"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+          >
+            {activeSlides.map((slide, idx) => {
+              const active = idx === safeHeroIdx;
+              return (
+                <img
                   key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === safeHeroIdx}
-                  aria-label={`Slide ${idx + 1}`}
-                  onClick={() => setHeroIdx(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === safeHeroIdx
-                      ? "w-7 bg-[#A31F19]"
-                      : "w-2 bg-white/70 hover:bg-white"
+                  src={slide.desktopImageUrl}
+                  alt={slide.alt}
+                  width={1600}
+                  height={900}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
+                    active ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 />
-              ))}
-            </div>
-          </>
-        )}
-      </section>
+              );
+            })}
 
-      {/* Live Notice Ticker Bar (Calm, High-Contrast, Immediately Visible Below Hero) */}
-      {notices.length > 0 && (
-        <section
-          aria-label="Latest school notices"
-          className="border-b border-[#183D3E] bg-[#1F4E4F] text-white"
-        >
-          <div className="mx-auto flex min-h-[50px] max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:flex-nowrap sm:px-6 lg:px-8">
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-              <span className="shrink-0 bg-[#A31F19] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
-                {locale === "gu" ? "સૂચના" : locale === "hi" ? "सूचना" : "Notice"}
-              </span>
-              <Link
-                href={
-                  notices[noticeBarIdx % notices.length]?.id
-                    ? `/notices/${notices[noticeBarIdx % notices.length].id}`
-                    : "/notices"
-                }
-                className="min-w-0 truncate text-sm font-medium text-white hover:underline"
-              >
-                {notices[noticeBarIdx % notices.length]?.title}
-                <span className="ml-2 hidden text-xs font-normal text-white/75 md:inline">
-                  ({notices[noticeBarIdx % notices.length]?.publishedAt})
-                </span>
-              </Link>
-            </div>
+            {activeSlides.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous slide"
+                  onClick={() =>
+                    setHeroIdx((prev) => (prev - 1 + activeSlides.length) % activeSlides.length)
+                  }
+                  className="absolute left-5 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#183D3E]/60 text-white backdrop-blur-xs transition-colors hover:bg-[#F2C349] hover:border-[#F2C349] hover:text-[#141414]"
+                >
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next slide"
+                  onClick={() => setHeroIdx((prev) => (prev + 1) % activeSlides.length)}
+                  className="absolute right-14 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#183D3E]/60 text-white backdrop-blur-xs transition-colors hover:bg-[#F2C349] hover:border-[#F2C349] hover:text-[#141414]"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </>
+            )}
+          </section>
 
-            <div className="flex shrink-0 items-center gap-2">
-              {notices.length > 1 && (
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    aria-label="Previous notice"
-                    onClick={() =>
-                      setNoticeBarIdx((prev) => (prev - 1 + notices.length) % notices.length)
-                    }
-                    className="flex h-7 w-7 items-center justify-center rounded border border-white/25 text-white hover:bg-white/15"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next notice"
-                    onClick={() => setNoticeBarIdx((prev) => (prev + 1) % notices.length)}
-                    className="flex h-7 w-7 items-center justify-center rounded border border-white/25 text-white hover:bg-white/15"
-                  >
-                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              )}
-              <Link
-                href="/notices"
-                className="inline-flex items-center gap-1 border-b border-white/70 pb-0.5 text-xs font-semibold text-white hover:border-white"
-              >
-                {locale === "gu"
-                  ? "બધી સૂચનાઓ"
-                  : locale === "hi"
-                    ? "सभी सूचनाएँ"
-                    : "All Notices"}
-                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+          {/* Subtle Natural Slate-Teal Vignette (keeps photos bright & clear, crisp text contrast) */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-t from-[#183D3E]/70 via-[#183D3E]/15 to-[#183D3E]/35"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 z-[5] hidden bg-gradient-to-r from-[#183D3E]/40 via-transparent to-transparent md:block"
+            aria-hidden="true"
+          />
+
+          {/* Bottom-Left Animated Rotating Motto Headline */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-[66px] z-10 sm:bottom-[90px]">
+            <div className="w-full px-4 sm:px-6 lg:px-8">
+              <div key={`${locale}-${headlineIdx}`} className="avk-hero-text-swap">
+                <p className="text-xl font-medium leading-tight tracking-tight text-white drop-shadow sm:text-3xl lg:text-[42px]">
+                  {activePhrase.top}
+                </p>
+                <p className="mt-0.5 text-3xl font-bold italic leading-none tracking-tight text-[#F2C349] drop-shadow sm:text-5xl lg:text-[62px]">
+                  {activePhrase.accent}
+                </p>
+              </div>
             </div>
           </div>
-        </section>
-      )}
+
+          {/* Floating Bottom Bar: Call Button + White ● LIVE AVK Marquee + WhatsApp Button */}
+          <div className="absolute inset-x-0 bottom-3 z-20 px-4 sm:bottom-5 sm:px-6 lg:px-8">
+            <div className="flex w-full items-center gap-2.5 sm:gap-3.5">
+              {/* Circular Dark Call Button with Gold Ring */}
+              <a
+                href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+                aria-label={`Call ${settings.schoolName}`}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#F2C349] bg-[#183D3E]/95 text-[#F2C349] shadow-lg transition-transform hover:scale-105 sm:h-12 sm:w-12"
+              >
+                <Phone className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+              </a>
+
+              {/* White Rounded Pill Live Ticker Bar */}
+              <div className="avk-marquee-wrap flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden rounded-full bg-white py-1.5 pl-2 pr-4 shadow-xl sm:py-2 sm:pl-2.5 sm:pr-6">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#A31F19] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white sm:px-3.5 sm:text-[11px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+                  LIVE AVK
+                </span>
+                <div className="min-w-0 flex-1 overflow-hidden">
+                  <div className="avk-marquee-track items-center gap-8">
+                    {[...notices, ...notices].length > 0 ? (
+                      [...notices, ...notices].map((n, i) => (
+                        <Link
+                          key={`mq-${n.id}-${i}`}
+                          href={`/notices/${n.id}`}
+                          className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[#183D3E] hover:text-[#A31F19] sm:text-sm"
+                        >
+                          <span>{n.title}</span>
+                          <span className="text-[#A31F19]" aria-hidden="true">•</span>
+                        </Link>
+                      ))
+                    ) : (
+                      <Link
+                        href="/admissions"
+                        className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[#183D3E] sm:text-sm"
+                      >
+                        <span>{settings.admissionSessionLabel}</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Circular WhatsApp Button */}
+              {settings.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${settings.whatsappNumber.replace(/[^\d]/g, "")}?text=${encodeURIComponent(`Hello ${settings.schoolName}, I would like to inquire about admissions.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Chat with ${settings.schoolName} on WhatsApp`}
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 sm:h-12 sm:w-12"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 1C. Full-Width Quick Access Dock (pixel-aligned icons, crisp hairline dividers) */}
+      <section
+        aria-label="Quick access links"
+        className="bg-white px-2 py-3 sm:px-3"
+      >
+        <nav
+          className="grid w-full grid-cols-2 divide-y divide-[#E9EDED] overflow-hidden rounded-[20px] border border-[#183D3E]/12 bg-white shadow-[0_2px_14px_rgba(24,61,62,0.06)] lg:grid-cols-5 lg:divide-x lg:divide-y-0 lg:divide-[#E9EDED]"
+          aria-label="School quick links"
+        >
+          {[
+            {
+              href: "/admissions",
+              label:
+                locale === "gu"
+                  ? "એડમિશન ફોર્મ"
+                  : locale === "hi"
+                    ? "प्रवेश फ़ॉर्म"
+                    : "Admission Form",
+              sub:
+                locale === "gu"
+                  ? "ઓનલાઈન અરજી"
+                  : locale === "hi"
+                    ? "ऑनलाइन आवेदन"
+                    : "Apply Online",
+              icon: ClipboardList,
+              primary: true,
+            },
+            {
+              href: "/results",
+              label:
+                locale === "gu"
+                  ? "પરીક્ષા પરિણામ"
+                  : locale === "hi"
+                    ? "परीक्षा परिणाम"
+                    : "Exam Results",
+              sub:
+                locale === "gu"
+                  ? "રોલ નંબરથી જુઓ"
+                  : locale === "hi"
+                    ? "रोल नंबर से देखें"
+                    : "Check by Roll No.",
+              icon: Award,
+              primary: false,
+            },
+            {
+              href: "/papers",
+              label:
+                locale === "gu"
+                  ? "જૂના પ્રશ્નપત્રો"
+                  : locale === "hi"
+                    ? "पुराने प्रश्नपत्र"
+                    : "Old Exam Papers",
+              sub:
+                locale === "gu"
+                  ? "PDF ડાઉનલોડ"
+                  : locale === "hi"
+                    ? "PDF डाउनलोड"
+                    : "Download PDFs",
+              icon: FileText,
+              primary: false,
+            },
+            {
+              href: "/notices",
+              label:
+                locale === "gu" ? "સૂચના બોર્ડ" : locale === "hi" ? "सूचना पट्ट" : "Notices",
+              sub:
+                locale === "gu"
+                  ? "તાજા પરિપત્રો"
+                  : locale === "hi"
+                    ? "ताज़ा सूचनाएं"
+                    : "Latest Circulars",
+              icon: Bell,
+              primary: false,
+            },
+            {
+              href: "/transport",
+              label:
+                locale === "gu"
+                  ? "ટ્રાન્સપોર્ટ રૂટ"
+                  : locale === "hi"
+                    ? "परिवहन मार्ग"
+                    : "Transport Routes",
+              sub:
+                locale === "gu"
+                  ? "બસ સમયપત્રક"
+                  : locale === "hi"
+                    ? "बस समय-सारणी"
+                    : "Bus Stops & Time",
+              icon: Bus,
+              primary: false,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`group relative flex items-center justify-between gap-3 px-5 py-4 transition-colors duration-200 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:px-6 lg:py-[18px] ${
+                  item.primary
+                    ? "col-span-2 bg-[#183D3E] text-white hover:bg-[#A31F19] focus-visible:outline-[#F2C349] lg:col-span-1"
+                    : "bg-white text-[#183D3E] hover:bg-[#F4F8F8] focus-visible:outline-[#A31F19] odd:border-l odd:border-[#E9EDED] lg:odd:border-l-0"
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <Icon
+                    className={`h-[22px] w-[22px] shrink-0 stroke-[1.85] transition-colors ${
+                      item.primary
+                        ? "text-[#F2C349]"
+                        : "text-[#A31F19] group-hover:text-[#183D3E]"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <span
+                      className={`block truncate text-[15px] font-bold leading-tight tracking-[-0.01em] ${
+                        item.primary ? "text-white" : "text-[#183D3E] group-hover:text-[#A31F19]"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                    <span
+                      className={`mt-1 block truncate text-[11.5px] font-medium leading-none ${
+                        item.primary ? "text-white/80" : "text-[#637070]"
+                      }`}
+                    >
+                      {item.sub}
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  className={`h-4 w-4 shrink-0 stroke-[2.2] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                    item.primary
+                      ? "text-[#F2C349]"
+                      : "text-[#8C9898] group-hover:text-[#A31F19]"
+                  }`}
+                  aria-hidden="true"
+                />
+                {!item.primary && (
+                  <span
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] origin-left scale-x-0 bg-[#A31F19] transition-transform duration-200 group-hover:scale-x-100"
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+      </section>
 
       {/* 2. Checkerboard Split #1 — Founder (Dr. Abdul Raheman) */}
-      <section className="bg-[#F0F6F6] py-16 lg:py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+      <section className="relative overflow-hidden bg-[#F0F6F6] py-16 lg:py-24">
+        {/* Whisper-quiet real Ashish Vidhyalay building watermark */}
+        <img
+          src="/images/footer-school-building.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full select-none object-cover object-bottom opacity-[0.08] grayscale"
+        />
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <div className="flex justify-center lg:col-span-5">
             <div className="relative w-full max-w-[390px]">
               {/* Architectural offset backing plate for gallery depth */}
               <div
-                className="pointer-events-none absolute -bottom-3.5 -right-3.5 hidden h-full w-full bg-[#1F4E4F] sm:block"
+                className="pointer-events-none absolute -bottom-3.5 -right-3.5 hidden h-full w-full rounded-[24px] bg-[#183D3E] sm:block"
                 aria-hidden="true"
               />
-              <figure className="relative border border-[#1F4E4F]/30 bg-white p-2.5 shadow-sm">
+              <figure className="relative overflow-hidden rounded-[22px] border border-[#1F4E4F]/25 bg-white p-2.5 shadow-md">
                 <img
                   src="/images/dr-abdul-raheman.webp"
                   alt="Dr. Abdul Raheman, Founder of Ashish Vidhyalay"
@@ -443,10 +596,10 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
 
             <Link
               href="/about"
-              className="mt-8 inline-flex items-center gap-2 border-b-2 border-[#1F4E4F] pb-1 text-sm font-semibold text-[#1F4E4F] transition-colors hover:border-[#A31F19] hover:text-[#A31F19]"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#183D3E] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#A31F19]"
             >
               {h.founder.cta}
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              <ChevronRight className="h-4 w-4 text-[#F2C349]" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -482,7 +635,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
           </div>
 
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5">
-            <figure className="w-full max-w-[380px] border border-[#E5DADA] bg-white p-2 shadow-sm">
+            <figure className="w-full max-w-[380px] overflow-hidden rounded-[22px] border border-[#E5DADA] bg-white p-2 shadow-md">
               <img
                 src="/images/zulfikarali-rajpura.webp"
                 alt={`${settings.principalName}, Principal of ${settings.schoolName}`}
@@ -584,8 +737,8 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
           <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Tall Photo Card 1 */}
             <Link
-              href="/academics"
-              className="group relative overflow-hidden bg-black ring-1 ring-white/15 lg:col-span-3"
+              href="/academics#primary"
+              className="group relative overflow-hidden rounded-[20px] bg-black ring-1 ring-white/15 shadow-md lg:col-span-3"
             >
               <img
                 src="/images/bal-vatika.jpg"
@@ -604,8 +757,8 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
 
             {/* Tall Photo Card 2 */}
             <Link
-              href="/academics"
-              className="group relative overflow-hidden bg-black ring-1 ring-white/15 lg:col-span-3"
+              href="/academics#secondary"
+              className="group relative overflow-hidden rounded-[20px] bg-black ring-1 ring-white/15 shadow-md lg:col-span-3"
             >
               <img
                 src="/images/science-lab.jpg"
@@ -624,8 +777,8 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
 
             {/* Right 2x3 Sub-Grid: Balanced Session Title + 5 Interactive White Cards */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
-              <div className="flex flex-col justify-center border-l-2 border-white/45 pl-5 py-2">
-                <span className="text-[12px] font-medium text-[#F7D7D5]">
+              <div className="flex flex-col justify-center border-l-2 border-[#F2C349] pl-5 py-2">
+                <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#F2C349]">
                   {locale === "gu"
                     ? "પ્રવેશ શરૂ"
                     : locale === "hi"
@@ -641,18 +794,27 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                 </h3>
               </div>
 
-              {h.curriculum.cards.map((card) => (
-                <Link
-                  key={card.title}
-                  href="/admissions"
-                  className="group flex min-h-[158px] flex-col items-center justify-center border-t-[3px] border-transparent bg-white p-6 text-center transition-colors hover:border-[#1F4E4F] hover:bg-[#FCF5F5]"
-                >
-                  <p className="text-[17px] font-bold text-[#1F4E4F] transition-colors group-hover:text-[#A31F19]">
-                    {card.title}
-                  </p>
-                  <p className="mt-1.5 text-xs font-medium text-[#5A6565]">{card.sub}</p>
-                </Link>
-              ))}
+              {h.curriculum.cards.map((card, idx) => {
+                const sectionHashes = [
+                  "/academics#primary",
+                  "/academics#primary",
+                  "/academics#secondary",
+                  "/academics#science",
+                  "/academics#arts-commerce",
+                ];
+                return (
+                  <Link
+                    key={card.title}
+                    href={sectionHashes[idx] || "/academics"}
+                    className="group flex min-h-[158px] flex-col items-center justify-center rounded-[20px] border-t-[3px] border-transparent bg-white p-6 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2C349] hover:shadow-lg"
+                  >
+                    <p className="text-[17px] font-bold text-[#1F4E4F] transition-colors group-hover:text-[#A31F19]">
+                      {card.title}
+                    </p>
+                    <p className="mt-1.5 text-xs font-medium text-[#5A6565]">{card.sub}</p>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -661,9 +823,9 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
       {/* 6. 4-Up Photo-Backed Identity Strip (Verified Facts, Zero CLS, AA Contrast) */}
       <section className="bg-white py-12 lg:py-16" aria-label="School highlights">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { image: "/images/hero-campus.jpg", overlay: "bg-[#1F4E4F]/85" },
+              { image: "/images/hero-campus.jpg", overlay: "bg-[#183D3E]/85" },
               { image: "/images/classroom.jpg", overlay: "bg-[#A31F19]/85" },
               { image: "/images/science-lab.jpg", overlay: "bg-[#163839]/88" },
               { image: "/images/library.jpg", overlay: "bg-[#7F1612]/88" },
@@ -673,7 +835,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
               return (
                 <div
                   key={fact.value}
-                  className="relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden p-7 text-center text-white"
+                  className="relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-[20px] p-7 text-center text-white shadow-sm"
                 >
                   <img
                     src={tile.image}
@@ -764,7 +926,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                 <Link
                   key={item.title}
                   href={item.href}
-                  className="group flex w-[85vw] shrink-0 flex-col bg-white sm:w-[360px]"
+                  className="group flex w-[85vw] shrink-0 flex-col overflow-hidden rounded-[20px] bg-white shadow-md sm:w-[360px]"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-[#E9E6E1]">
                     <img
@@ -851,7 +1013,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   key={card.title}
                   href="/campus"
                   onMouseEnter={() => setInfraIdx(idx)}
-                  className={`group relative w-[84vw] shrink-0 overflow-hidden bg-[#183D3E] transition-all duration-500 sm:w-[360px] ${
+                  className={`group relative w-[84vw] shrink-0 overflow-hidden rounded-[20px] bg-[#183D3E] transition-all duration-500 sm:w-[360px] ${
                     isActive ? "shadow-xl" : "opacity-90 hover:opacity-100"
                   }`}
                 >
@@ -939,7 +1101,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                 <Link
                   key={item.id}
                   href={item.href}
-                  className="group relative w-[85vw] shrink-0 overflow-hidden bg-[#183D3E] sm:w-[360px] lg:w-[380px]"
+                  className="group relative w-[85vw] shrink-0 overflow-hidden rounded-[20px] bg-[#183D3E] shadow-md sm:w-[360px] lg:w-[380px]"
                 >
                   <img
                     src={item.image}
@@ -964,51 +1126,53 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
         </div>
       </section>
 
-      {/* 10. Full-Bleed 50/50 Dual Conversion Banner (0px gap) */}
-      <section className="grid grid-cols-1 md:grid-cols-2">
-        <Link
-          href="/admissions"
-          className="group relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden px-8 py-16 text-center text-white"
-        >
-          <img
-            src="/images/classroom.jpg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-          <div className="absolute inset-0 bg-[#A31F19]/85" aria-hidden="true" />
-          <div className="relative z-10 max-w-md">
-            <p className="text-xs font-medium text-white/85">
-              {h.dualCta.leftEyebrow} · {settings.academicYear}
-            </p>
-            <h2 className="mt-2 text-4xl font-bold text-white">{h.dualCta.leftHeading}</h2>
-            <p className="mt-3 text-sm text-white/90">{h.dualCta.leftBody}</p>
-            <span className="mt-6 inline-block border-b border-white pb-0.5 text-sm font-semibold text-white">
-              {h.dualCta.leftCta}
-            </span>
-          </div>
-        </Link>
+      {/* 10. Dual Conversion Banner (outer edges curved, center seam straight & seamless) */}
+      <section className="bg-white p-2 sm:p-3">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[22px] shadow-md sm:rounded-[28px] md:grid-cols-2">
+          <Link
+            href="/admissions"
+            className="group relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden px-8 py-16 text-center text-white"
+          >
+            <img
+              src="/images/classroom.jpg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-[#A31F19]/85" aria-hidden="true" />
+            <div className="relative z-10 max-w-md">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#F2C349]">
+                {h.dualCta.leftEyebrow} · {settings.academicYear}
+              </p>
+              <h2 className="mt-2 text-4xl font-bold text-white">{h.dualCta.leftHeading}</h2>
+              <p className="mt-3 text-sm text-white/90">{h.dualCta.leftBody}</p>
+              <span className="mt-6 inline-block rounded-full bg-[#F2C349] px-6 py-2.5 text-sm font-bold text-[#141414] transition-colors group-hover:bg-white">
+                {h.dualCta.leftCta}
+              </span>
+            </div>
+          </Link>
 
-        <Link
-          href="/contact"
-          className="group relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden px-8 py-16 text-center text-white"
-        >
-          <img
-            src="/images/hero-campus.jpg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-          <div className="absolute inset-0 bg-[#1F4E4F]/85" aria-hidden="true" />
-          <div className="relative z-10 max-w-md">
-            <p className="text-xs font-medium text-white/85">{h.dualCta.rightEyebrow}</p>
-            <h2 className="mt-2 text-4xl font-bold text-white">{h.dualCta.rightHeading}</h2>
-            <p className="mt-3 text-sm text-white/90">{h.dualCta.rightBody}</p>
-            <span className="mt-6 inline-block border-b border-white pb-0.5 text-sm font-semibold text-white">
-              {h.dualCta.rightCta}
-            </span>
-          </div>
-        </Link>
+          <Link
+            href="/contact"
+            className="group relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden px-8 py-16 text-center text-white"
+          >
+            <img
+              src="/images/hero-campus.jpg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-[#183D3E]/85" aria-hidden="true" />
+            <div className="relative z-10 max-w-md">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#F2C349]">{h.dualCta.rightEyebrow}</p>
+              <h2 className="mt-2 text-4xl font-bold text-white">{h.dualCta.rightHeading}</h2>
+              <p className="mt-3 text-sm text-white/90">{h.dualCta.rightBody}</p>
+              <span className="mt-6 inline-block rounded-full border border-white/50 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#F2C349] group-hover:border-[#F2C349] group-hover:text-[#141414]">
+                {h.dualCta.rightCta}
+              </span>
+            </div>
+          </Link>
+        </div>
       </section>
 
       {/* 11. Frequently Asked Questions — Pure White Accordion Band */}

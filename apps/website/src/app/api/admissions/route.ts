@@ -7,12 +7,22 @@ const admissionSchema = z.object({
   studentName: z.string().trim().min(2).max(120),
   dateOfBirth: z.string().trim().min(4).max(20),
   gender: z.enum(["MALE", "FEMALE", "OTHER", "PREFER_NOT_TO_SAY"]),
-  applyingForGrade: z.string().trim().min(1).max(60),
+  applyingForGrade: z.string().trim().min(1).max(80),
   previousSchool: z.string().trim().max(140).optional().default(""),
-  guardianName: z.string().trim().min(2).max(120),
+  guardianName: z.string().trim().max(120).optional().default(""),
   guardianPhone: z.string().trim().min(7).max(30),
-  guardianEmail: z.string().trim().email().max(120),
-  address: z.string().trim().min(5).max(300),
+  guardianEmail: z
+    .string()
+    .trim()
+    .max(120)
+    .optional()
+    .default("")
+    .refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), {
+      message: "Enter a valid email address or leave blank.",
+    }),
+  village: z.string().trim().max(120).optional().default(""),
+  otherVillage: z.string().trim().max(120).optional().default(""),
+  address: z.string().trim().max(300).optional().default(""),
   transportRequired: z.boolean().default(false),
   preferredRouteCode: z.string().trim().max(30).optional().default(""),
   notes: z.string().trim().max(600).optional().default(""),
@@ -39,7 +49,29 @@ export async function POST(req: Request) {
   const parsed = admissionSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: { code: "VALIDATION_ERROR", message: "Please check all required admission fields.", details: parsed.error.flatten() } },
+      {
+        error: {
+          code: "VALIDATION_ERROR",
+          message: "Please check all required admission fields.",
+          details: parsed.error.flatten(),
+        },
+      },
+      { status: 400 }
+    );
+  }
+
+  const data = parsed.data;
+  const resolvedVillage = [data.village, data.otherVillage].filter(Boolean).join(" / ");
+  const resolvedAddress = (data.address || resolvedVillage || "Not specified").trim();
+
+  if (!resolvedVillage && !data.address) {
+    return NextResponse.json(
+      {
+        error: {
+          code: "VALIDATION_ERROR",
+          message: "Please select your village or enter your village name.",
+        },
+      },
       { status: 400 }
     );
   }
@@ -48,7 +80,18 @@ export async function POST(req: Request) {
   const application = {
     id: generateId(),
     trackingCode: generateTrackingCode(),
-    ...parsed.data,
+    studentName: data.studentName,
+    dateOfBirth: data.dateOfBirth,
+    gender: data.gender,
+    applyingForGrade: data.applyingForGrade,
+    previousSchool: data.previousSchool,
+    guardianName: data.guardianName || "Parent / Guardian",
+    guardianPhone: data.guardianPhone,
+    guardianEmail: data.guardianEmail,
+    address: resolvedAddress,
+    transportRequired: data.transportRequired,
+    preferredRouteCode: data.preferredRouteCode,
+    notes: data.notes,
     status: "PENDING" as const,
     adminNotes: "",
     submittedAt: now,
