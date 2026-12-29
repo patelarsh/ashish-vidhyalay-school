@@ -113,7 +113,6 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
   const [infraPaused, setInfraPaused] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [headlineIdx, setHeadlineIdx] = useState(0);
 
   const safeHeroIdx = heroIdx % activeSlides.length;
 
@@ -138,14 +137,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
     ],
   }[locale];
 
-  const activePhrase = HERO_PHRASES[headlineIdx % HERO_PHRASES.length];
-
-  useEffect(() => {
-    const t = window.setInterval(() => {
-      setHeadlineIdx((prev) => (prev + 1) % 4);
-    }, 3800);
-    return () => window.clearInterval(t);
-  }, []);
+  const activePhrase = HERO_PHRASES[safeHeroIdx % HERO_PHRASES.length];
 
   useEffect(() => {
     if (heroPaused || activeSlides.length <= 1) return;
@@ -205,7 +197,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
         <div className="relative w-full overflow-hidden rounded-[20px] bg-[#183D3E] shadow-lg sm:rounded-[28px] md:h-[calc(100svh-24px)] md:min-h-[500px]">
           {/* 1A. Mobile-Only Hero Carousel */}
           <section
-            className="relative aspect-[3/4] min-h-[540px] w-full overflow-hidden bg-[#183D3E] sm:aspect-[4/3] sm:min-h-[580px] md:hidden"
+            className="relative h-[600px] w-full overflow-hidden bg-[#183D3E] md:hidden"
             aria-label="Mobile campus gallery slider"
           >
             {activeSlides.map((slide, idx) => {
@@ -219,8 +211,8 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   width={800}
                   height={600}
                   fetchPriority={idx === 0 ? "high" : "auto"}
-                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-                    active ? "opacity-100" : "pointer-events-none opacity-0"
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-[1200ms] ease-out ${
+                    active ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0"
                   }`}
                 />
               );
@@ -244,8 +236,8 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   width={1600}
                   height={900}
                   fetchPriority={idx === 0 ? "high" : "auto"}
-                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
-                    active ? "opacity-100" : "pointer-events-none opacity-0"
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-[1200ms] ease-out ${
+                    active ? "scale-100 opacity-100" : "pointer-events-none scale-[1.035] opacity-0"
                   }`}
                 />
               );
@@ -285,16 +277,24 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
             aria-hidden="true"
           />
 
-          {/* Bottom-Left Animated Rotating Motto Headline */}
+          {/* Bottom-Left Animated Motto Headline — synced directly to hero slide changes */}
           <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 sm:bottom-[104px]">
             <div className="w-full px-4 sm:px-6 lg:px-8">
-              <div key={`${locale}-${headlineIdx}`} className="avk-hero-text-swap">
-                <p className="text-xl font-medium leading-tight tracking-tight text-white drop-shadow sm:text-3xl lg:text-[42px]">
-                  {activePhrase.top}
-                </p>
-                <p className="mt-0.5 text-3xl font-bold italic leading-none tracking-tight text-[#F2C349] drop-shadow sm:text-5xl lg:text-[62px]">
-                  {activePhrase.accent}
-                </p>
+              <div key={`${locale}-${safeHeroIdx}`}>
+                <div className="overflow-hidden">
+                  <p className="avk-hero-line-top text-xl font-medium leading-tight tracking-tight text-white drop-shadow sm:text-3xl lg:text-[42px]">
+                    {activePhrase.top}
+                  </p>
+                </div>
+                <div className="overflow-hidden">
+                  <p className="avk-hero-line-accent mt-0.5 text-3xl font-bold italic leading-none tracking-tight text-[#F2C349] drop-shadow sm:text-5xl lg:text-[62px]">
+                    {activePhrase.accent}
+                  </p>
+                </div>
+                <div
+                  className="avk-hero-accent-bar mt-2.5 h-[3px] w-20 origin-left rounded-full bg-[#F2C349] sm:mt-3 sm:h-[4px] sm:w-28"
+                  aria-hidden="true"
+                />
               </div>
             </div>
           </div>

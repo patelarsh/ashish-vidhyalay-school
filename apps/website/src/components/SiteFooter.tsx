@@ -230,6 +230,18 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 pr-16 text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pr-20 lg:px-8 lg:pr-24">
           <p>
             © {year} {settings.schoolName}
+            <span className="mx-2 text-white/40" aria-hidden="true">•</span>
+            <span>
+              Developed By{" "}
+              <a
+                href="https://spaceon.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#F2C349] transition-colors hover:text-white hover:underline"
+              >
+                SpaceOn Technology
+              </a>
+            </span>
           </p>
           <div className="flex items-center gap-3">
             <Link href="/about" className="hover:text-[#F2C349] hover:underline">

@@ -136,8 +136,124 @@
   }
 }
 
+@keyframes avkHeroLineTop {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes avkHeroLineAccent {
+  from {
+    opacity: 0;
+    transform: translateY(110%) scale(0.96);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes avkHeroAccentBar {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
 .avk-hero-text-swap {
   animation: avkHeroTextSwap 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.avk-hero-line-top {
+  animation: avkHeroLineTop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.avk-hero-line-accent {
+  transform-origin: left bottom;
+  animation: avkHeroLineAccent 0.78s cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
+}
+
+.avk-hero-accent-bar {
+  animation: avkHeroAccentBar 0.65s cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(242, 195, 73, 0.35);
+  color: #183d3e;
+}
+
+/* Smooth GPU-composited scroll reveal */
+.avk-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.avk-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Gentle staggered entrance for cards inside revealed grids */
+.avk-reveal > div > .grid > *,
+.avk-reveal .grid > [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avk-reveal.is-visible > div > .grid > *,
+.avk-reveal.is-visible .grid > [data-reveal-item] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.avk-reveal.is-visible > div > .grid > *:nth-child(2) { transition-delay: 60ms; }
+.avk-reveal.is-visible > div > .grid > *:nth-child(3) { transition-delay: 120ms; }
+.avk-reveal.is-visible > div > .grid > *:nth-child(4) { transition-delay: 180ms; }
+.avk-reveal.is-visible > div > .grid > *:nth-child(5) { transition-delay: 240ms; }
+.avk-reveal.is-visible > div > .grid > *:nth-child(6) { transition-delay: 300ms; }
+
+/* Subtle brand-tinted scrollbar for desktop browsers */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f4f4;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f4e4f;
+    border-radius: 9999px;
+    border: 2px solid #f1f4f4;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a31f19;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

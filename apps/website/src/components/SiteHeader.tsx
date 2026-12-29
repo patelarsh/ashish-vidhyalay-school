@@ -48,6 +48,26 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
+  const quickFindLinks = [
+    { label: "Admission Form", href: "/admissions", highlight: true },
+    { label: "Exam Results", href: "/results" },
+    { label: "Old Exam Papers", href: "/papers" },
+    { label: "Notices", href: "/notices" },
+    { label: "Bus Routes", href: "/transport" },
+    { label: "Faculty", href: "/faculty" },
+    { label: "Events & News", href: "/news" },
+    { label: "Contact Office", href: "/contact" },
+  ];
+
   const navGroups: NavGroup[] = [
     {
       label: locale === "en" ? "Who We Are" : t.nav.about,
@@ -315,6 +335,29 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
                 </div>
               </div>
 
+              {/* 1-Tap Quick Find Grid */}
+              <div className="mt-5 border-b border-white/15 pb-5">
+                <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#F4D6D4]">
+                  Quick Access
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {quickFindLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex min-h-[42px] items-center justify-center rounded-lg px-3 text-center text-xs font-bold transition-colors ${
+                        item.highlight
+                          ? "bg-[#F2C349] text-[#141414] hover:bg-white"
+                          : "border border-white/20 bg-white/10 text-white hover:bg-white/20"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
               {/* Full Categorized Links */}
               <nav className="mt-5 flex-1 space-y-5" aria-label="All school pages">
                 {navGroups.map((group) => (
@@ -497,13 +540,39 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
         </div>
 
         {mobileOpen && (
-          <div id="mobile-nav-drawer" className="border-t border-[#E6E8E8] bg-white px-4 pb-6 pt-3 xl:hidden">
-            <nav className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Mobile navigation">
+          <div
+            id="mobile-nav-drawer"
+            className="max-h-[calc(100svh-84px)] overflow-y-auto overscroll-contain border-t border-[#E6E8E8] bg-white px-4 pb-8 pt-4 shadow-xl xl:hidden"
+          >
+            <div className="mb-4 border-b border-[#E6E8E8] pb-4">
+              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#A31F19]">
+                Quick Access
+              </p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {quickFindLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex min-h-[42px] items-center justify-center rounded-lg px-2.5 text-center text-xs font-bold transition-colors ${
+                      item.highlight
+                        ? "bg-[#183D3E] text-[#F2C349]"
+                        : "border border-[#D7DCDC] bg-[#FAF8F5] text-[#183D3E] hover:bg-[#F0F6F6]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <nav className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Mobile navigation">
               {navGroups.map((group) => (
                 <div key={group.label} className="space-y-1">
                   <Link
                     href={group.href}
-                    className={`flex min-h-[44px] items-center justify-between px-3 text-sm font-medium ${
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-sm font-semibold ${
                       isActive(group.href)
                         ? "bg-[#F0F6F6] text-[#1F4E4F]"
                         : "text-[#232323] hover:bg-[#F0F6F6]"
@@ -522,7 +591,8 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
                         <Link
                           key={child.label}
                           href={child.href}
-                          className="block px-3 py-1.5 text-[13px] text-[#4F5B5B] hover:bg-[#F0F6F6] hover:text-[#1F4E4F]"
+                          onClick={() => setMobileOpen(false)}
+                          className="flex min-h-[38px] items-center px-3 text-[13px] text-[#4F5B5B] hover:bg-[#F0F6F6] hover:text-[#1F4E4F]"
                         >
                           {child.label}
                         </Link>

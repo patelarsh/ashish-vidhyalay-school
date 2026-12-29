@@ -10,6 +10,8 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { PagePreloader } from "@/components/PagePreloader";
 import { AdmissionFloatTab } from "@/components/AdmissionFloatTab";
 import { CallFloatButton } from "@/components/CallFloatButton";
+import { ScrollRevealInit } from "@/components/ScrollRevealInit";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -47,9 +49,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${dmSans.variable} ${notoGujarati.variable} ${notoDevanagari.variable}`}
     >
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+      <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
         <LocaleProvider>
           <PagePreloader schoolName={settings.schoolName} />
+          <ScrollProgressBar />
+          <ScrollRevealInit />
           <SiteHeader settings={settings} />
           <main className="flex-1">{children}</main>
           <SiteFooter settings={settings} />

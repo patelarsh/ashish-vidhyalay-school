@@ -42,9 +42,9 @@ export function PageHero({
           className="absolute inset-0 bg-gradient-to-r from-[#183D3E]/95 via-[#1F4E4F]/85 to-[#183D3E]/55"
           aria-hidden="true"
         />
-        <div className="relative mx-auto flex min-h-[300px] max-w-7xl flex-col justify-center px-5 py-14 sm:px-8 lg:min-h-[360px] lg:px-10 lg:py-20">
+        <div className="relative mx-auto flex min-h-[240px] max-w-7xl flex-col justify-center px-5 py-10 sm:min-h-[300px] sm:px-8 sm:py-14 lg:min-h-[360px] lg:px-10 lg:py-20">
           <nav
-            className="mb-4 flex items-center gap-1.5 text-xs font-medium text-white/75"
+            className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/75 sm:mb-4"
             aria-label="Breadcrumb"
           >
             <Link href="/" className="hover:text-[#F2C349]">
@@ -57,10 +57,10 @@ export function PageHero({
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F2C349]">
             {eyebrow}
           </p>
-          <h1 className="mt-2 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-2 max-w-3xl text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl sm:leading-[1.08]">
             {title}
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/85 sm:mt-4 sm:text-base">
             {subtitle}
           </p>
 

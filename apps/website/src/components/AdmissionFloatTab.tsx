@@ -17,7 +17,7 @@ export function AdmissionFloatTab({
     <Link
       href="/admissions"
       aria-label={`Admission ${academicYear}`}
-      className="fixed right-0 top-1/2 z-30 flex items-center justify-center rounded-r-xl bg-[#F2C349] px-2.5 py-6 text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#141414] shadow-xl transition-all duration-200 hover:bg-[#E6B330] hover:px-3.5 sm:px-3 sm:py-7 sm:text-[15px]"
+      className="fixed right-0 top-1/2 z-30 flex items-center justify-center rounded-r-lg bg-[#F2C349] px-1.5 py-4 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#141414] shadow-xl transition-all duration-200 hover:bg-[#E6B330] sm:rounded-r-xl sm:px-3 sm:py-7 sm:text-[15px] sm:tracking-[0.14em] sm:hover:px-3.5"
       style={{ writingMode: "vertical-rl", transform: "translateY(-50%) rotate(180deg)" }}
     >
       Admission {academicYear}
