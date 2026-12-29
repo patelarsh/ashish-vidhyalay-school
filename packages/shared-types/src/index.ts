@@ -193,3 +193,23 @@ export interface SchoolCmsStore {
   admissions: AdmissionApplication[];
   inquiries: ContactInquiry[];
 }
+
+export const ADMISSION_GRADES = [
+  "Bal-Vatika",
+  "Std 1",
+  "Std 2",
+  "Std 3",
+  "Std 4",
+  "Std 5",
+  "Std 6",
+  "Std 7",
+  "Std 8",
+  "Std 9",
+  "Std 10",
+  "Std 11 General Stream",
+  "Std 11 Science Stream",
+  "Std 12 General Stream",
+  "Std 12 Science Stream",
+] as const;
+
+export { openPrintableAdmissionForm, type AdmissionReceiptData } from "./admission-pdf";
