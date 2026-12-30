@@ -242,7 +242,7 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
 
       {/* Bottom Copyright Strip */}
       <div className="relative z-10 border-t border-white/15 bg-[#123031]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2.5 px-4 pb-20 pt-5 text-center text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:py-5 sm:pl-20 sm:pr-20 sm:text-left lg:px-8 lg:pr-24">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2.5 px-4 pb-20 pt-5 text-center text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:py-5 sm:pl-24 sm:pr-24 sm:text-left 2xl:px-8">
           <div className="flex flex-col items-center gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
             <span>© {year} {settings.schoolName} (Shree Unnati Edu Trust)</span>
             <span className="hidden text-white/40 sm:inline" aria-hidden="true">•</span>

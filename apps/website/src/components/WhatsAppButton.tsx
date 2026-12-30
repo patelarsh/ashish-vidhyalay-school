@@ -22,7 +22,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       aria-label={`Chat with ${schoolName} on WhatsApp`}
       title="WhatsApp Inquiry"
-      className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] border-white bg-[#25D366] text-white shadow-2xl transition-transform duration-200 hover:scale-105 hover:bg-[#1EBE5D] sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+      className="fixed bottom-3 right-3 z-40 flex h-11 w-11 items-center justify-center rounded-full border-[2.5px] border-white bg-[#25D366] text-white shadow-2xl transition-transform duration-200 hover:scale-105 hover:bg-[#1EBE5D] sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
     >
       <svg
         viewBox="0 0 24 24"

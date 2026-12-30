@@ -1575,8 +1575,8 @@ export function HomeClient({ settings, slides, notices, events, achievements }: 
       </section>
 
       {/* 11. Frequently Asked Questions — Pure White Accordion Band */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-white pb-24 pt-16 sm:pb-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-14 lg:px-20 2xl:px-8">
           <h2 className="text-4xl font-bold tracking-tight text-[#1F4E4F] sm:text-[42px]">
             {h.faq.heading}
           </h2>
