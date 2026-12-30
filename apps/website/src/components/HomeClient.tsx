@@ -210,7 +210,9 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   alt={slide.alt}
                   width={800}
                   height={600}
-                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding={idx === 0 ? "sync" : "async"}
+                  fetchPriority={idx === 0 ? "high" : "low"}
                   className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-[1200ms] ease-out ${
                     active ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0"
                   }`}
@@ -235,7 +237,9 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   alt={slide.alt}
                   width={1600}
                   height={900}
-                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding={idx === 0 ? "sync" : "async"}
+                  fetchPriority={idx === 0 ? "high" : "low"}
                   className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,transform] duration-[1200ms] ease-out ${
                     active ? "scale-100 opacity-100" : "pointer-events-none scale-[1.035] opacity-0"
                   }`}
