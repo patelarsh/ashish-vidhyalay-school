@@ -492,52 +492,63 @@ export function HomeClient({ settings, slides, notices, events, achievements }: 
               icon: Bus,
               primary: false,
             },
-          ].map((item) => {
+          ].map((item, idx) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group relative flex items-center justify-between gap-3 px-5 py-4 transition-colors duration-200 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:px-6 lg:py-[18px] ${
+                className={`group relative flex transition-colors duration-200 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
                   item.primary
-                    ? "col-span-2 bg-[#183D3E] text-white hover:bg-[#A31F19] focus-visible:outline-[#F2C349] lg:col-span-1"
-                    : "bg-white text-[#183D3E] hover:bg-[#F4F8F8] focus-visible:outline-[#A31F19] odd:border-l odd:border-[#E9EDED] lg:odd:border-l-0"
+                    ? "col-span-2 items-center justify-between gap-3 bg-[#183D3E] px-4 py-3.5 text-white hover:bg-[#A31F19] focus-visible:outline-[#F2C349] sm:px-5 sm:py-4 lg:col-span-1 lg:gap-2.5 lg:px-4 xl:gap-3 xl:px-5 xl:py-[18px]"
+                    : `min-h-[88px] flex-col items-start justify-between gap-2.5 bg-white px-3.5 py-3.5 text-[#183D3E] hover:bg-[#F4F8F8] focus-visible:outline-[#A31F19] sm:min-h-0 sm:flex-row sm:items-center sm:gap-3 sm:px-5 sm:py-4 lg:gap-2.5 lg:px-4 xl:gap-3 xl:px-5 xl:py-[18px] ${
+                        idx % 2 === 0 ? "border-l border-[#E9EDED] lg:border-l-0" : ""
+                      }`
                 }`}
               >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <Icon
-                    className={`h-[22px] w-[22px] shrink-0 stroke-[1.85] transition-colors ${
-                      item.primary
-                        ? "text-[#F2C349]"
-                        : "text-[#A31F19] group-hover:text-[#183D3E]"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0">
-                    <span
-                      className={`block truncate text-[15px] font-bold leading-tight tracking-[-0.01em] ${
-                        item.primary ? "text-white" : "text-[#183D3E] group-hover:text-[#A31F19]"
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                    <span
-                      className={`mt-1 block truncate text-[11.5px] font-medium leading-none ${
-                        item.primary ? "text-white/80" : "text-[#637070]"
-                      }`}
-                    >
-                      {item.sub}
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight
-                  className={`h-4 w-4 shrink-0 stroke-[2.2] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                    item.primary
-                      ? "text-[#F2C349]"
-                      : "text-[#8C9898] group-hover:text-[#A31F19]"
-                  }`}
-                  aria-hidden="true"
-                />
+                {item.primary ? (
+                  <>
+                    <div className="flex min-w-0 items-center gap-3.5 lg:gap-2.5 xl:gap-3.5">
+                      <Icon
+                        className="h-[22px] w-[22px] shrink-0 stroke-[1.85] text-[#F2C349] transition-colors"
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <span className="block text-[15px] font-bold leading-snug tracking-[-0.01em] text-white">
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 block text-[11.5px] font-medium leading-snug text-white/80">
+                          {item.sub}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 stroke-[2.2] text-[#F2C349] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="flex w-full items-center justify-between sm:contents">
+                      <Icon
+                        className="h-5 w-5 shrink-0 stroke-[1.85] text-[#A31F19] transition-colors group-hover:text-[#183D3E] sm:order-1 sm:h-[22px] sm:w-[22px]"
+                        aria-hidden="true"
+                      />
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 stroke-[2.2] text-[#8C9898] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A31F19] sm:order-3"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="w-full min-w-0 sm:order-2 sm:flex-1">
+                      <span className="block break-words text-[13.5px] font-bold leading-snug tracking-[-0.01em] text-[#183D3E] group-hover:text-[#A31F19] sm:text-[15px]">
+                        {item.label}
+                      </span>
+                      <span className="mt-0.5 block break-words text-[11.5px] font-medium leading-snug text-[#637070]">
+                        {item.sub}
+                      </span>
+                    </div>
+                  </>
+                )}
                 {!item.primary && (
                   <span
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] origin-left scale-x-0 bg-[#A31F19] transition-transform duration-200 group-hover:scale-x-100"
