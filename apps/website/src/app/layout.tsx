@@ -43,13 +43,38 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const { settings } = readStore();
+  const { settings, slides } = readStore();
+  const activeSlides = slides.filter((s) => s.isActive);
+  const firstSlideDesktop = activeSlides[0]?.desktopImageUrl || "/images/school-buses.jpg";
+  const firstSlideMobile = activeSlides[0]?.mobileImageUrl || firstSlideDesktop;
 
   return (
     <html
       lang="en"
       className={`${dmSans.variable} ${notoGujarati.variable} ${notoDevanagari.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/ashish-vidhyalay-lockup.png"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href={firstSlideDesktop}
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href={firstSlideMobile}
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
         <LocaleProvider>
           <PagePreloader schoolName={settings.schoolName} />

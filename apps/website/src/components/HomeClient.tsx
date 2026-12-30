@@ -147,6 +147,23 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
     return () => window.clearInterval(t);
   }, [heroPaused, activeSlides.length]);
 
+  // Silently preload remaining hero slides in the background after initial paint
+  // so slide transitions are instant with zero waiting and 100% original image quality.
+  useEffect(() => {
+    if (activeSlides.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      activeSlides.slice(1).forEach((slide) => {
+        const img = new window.Image();
+        img.decoding = "async";
+        img.src = isMobile
+          ? slide.mobileImageUrl || slide.desktopImageUrl
+          : slide.desktopImageUrl;
+      });
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [activeSlides]);
+
   useEffect(() => {
     if (lifePaused) return;
     const t = window.setInterval(() => {
