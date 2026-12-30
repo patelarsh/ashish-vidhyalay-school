@@ -194,6 +194,21 @@ export interface ResultSheet {
   uploadedAt: string;
 }
 
+export type AchievementCategory = "ACADEMIC" | "SPORTS" | "SCIENCE" | "CULTURAL" | "OTHER";
+
+export interface AchievementItem {
+  id: string;
+  studentName: string;
+  standard: string;
+  title: string;
+  category: AchievementCategory;
+  year: string;
+  photoUrl?: string;
+  isPublished: boolean;
+  displayOrder: number;
+  createdAt: string;
+}
+
 export interface SchoolCmsStore {
   settings: SchoolSettings;
   slides: HeroSlide[];
@@ -205,6 +220,7 @@ export interface SchoolCmsStore {
   results: ResultRecord[];
   resultSheets: ResultSheet[];
   notifications: PushNotification[];
+  achievements: AchievementItem[];
   routes: TransportRoutePublic[];
   admissions: AdmissionApplication[];
   inquiries: ContactInquiry[];

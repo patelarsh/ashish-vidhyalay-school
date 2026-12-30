@@ -99,7 +99,20 @@
 }
 
 .avk-crest-reveal {
-  animation: avkCrestReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: avkCrestReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes avkMinimalBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.avk-minimal-bar {
+  animation: avkMinimalBar 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .avk-text-rise {

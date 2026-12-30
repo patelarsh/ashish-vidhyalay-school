@@ -21,6 +21,7 @@ import {
   FileText,
   Award,
   Megaphone,
+  Trophy,
 } from "lucide-react";
 
 const NAV_GROUPS = [
@@ -43,6 +44,7 @@ const NAV_GROUPS = [
       { href: "/gallery", label: "Gallery", icon: Images },
       { href: "/papers", label: "Exam Papers", icon: FileText },
       { href: "/results", label: "Results", icon: Award },
+      { href: "/achievements", label: "Achievements", icon: Trophy },
       { href: "/routes", label: "Transport Routes", icon: Bus },
     ],
   },

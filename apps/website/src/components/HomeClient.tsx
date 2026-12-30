@@ -15,6 +15,7 @@ import {
   Plus,
 } from "lucide-react";
 import type {
+  AchievementItem,
   EventItem,
   HeroSlide,
   NoticeItem,
@@ -31,6 +32,7 @@ interface HomeClientProps {
   notices: NoticeItem[];
   events: EventItem[];
   routes: TransportRoutePublic[];
+  achievements: AchievementItem[];
 }
 
 const HERO_IMAGES = [
@@ -90,7 +92,7 @@ const INFRA_CARDS = [
   { title: "Sunlit Classrooms", image: "/images/classroom.jpg", tall: false },
 ];
 
-export function HomeClient({ settings, slides, notices, events }: HomeClientProps) {
+export function HomeClient({ settings, slides, notices, events, achievements }: HomeClientProps) {
   const { locale } = useLocale();
   const h = HOME_I18N[locale];
   const activeSlides =
@@ -112,6 +114,8 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
   const [infraIdx, setInfraIdx] = useState(0);
   const [infraPaused, setInfraPaused] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
+  const [achIdx, setAchIdx] = useState(0);
+  const [achPaused, setAchPaused] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const safeHeroIdx = heroIdx % activeSlides.length;
@@ -179,6 +183,15 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
     }, 3500);
     return () => window.clearInterval(t);
   }, [infraPaused]);
+
+  const achSlideCount = achievements.length > 0 ? achievements.length : 4;
+  useEffect(() => {
+    if (achPaused || achSlideCount <= 1) return;
+    const t = window.setInterval(() => {
+      setAchIdx((prev) => (prev + 1) % achSlideCount);
+    }, 4800);
+    return () => window.clearInterval(t);
+  }, [achPaused, achSlideCount]);
 
   const STORY_IMAGES = [
     "/images/school-buses.jpg",
@@ -790,80 +803,83 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
           </div>
 
           {/* 4-column asymmetric layout: 2 tall framed photo cards + balanced 2x3 interactive grid */}
-          <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-            {/* Tall Photo Card 1 */}
-            <Link
-              href="/academics#primary"
-              className="group relative min-h-[360px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] lg:col-span-3 lg:min-h-[420px]"
-            >
-              <img
-                src="/images/bal-vatika.jpg"
-                alt={h.curriculum.card1Title}
-                width={500}
-                height={760}
-                loading="lazy"
-                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
-                aria-hidden="true"
-              />
-              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-[#183D3E] shadow-sm">
-                Bal-Vatika – Std 8
-              </span>
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-                <div>
-                  <h3 className="text-lg font-bold leading-snug text-white">
-                    {h.curriculum.card1Title}
-                  </h3>
-                  <p className="mt-0.5 text-xs font-medium text-white/85">
-                    {h.curriculum.card1Sub}
-                  </p>
-                </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#F2C349] group-hover:text-[#141414]">
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 lg:grid-cols-12 lg:gap-5">
+            {/* Photo Cards Row (side-by-side 2-col on mobile/tablet, separate tall cols on desktop) */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:contents">
+              {/* Tall Photo Card 1 */}
+              <Link
+                href="/academics#primary"
+                className="group relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] sm:min-h-[340px] lg:col-span-3 lg:min-h-[420px]"
+              >
+                <img
+                  src="/images/bal-vatika.jpg"
+                  alt={h.curriculum.card1Title}
+                  width={500}
+                  height={760}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
+                  aria-hidden="true"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-[#183D3E] shadow-sm">
+                  Bal-Vatika - Std 8
                 </span>
-              </div>
-            </Link>
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+                  <div>
+                    <h3 className="text-base font-bold leading-snug text-white sm:text-lg">
+                      {h.curriculum.card1Title}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-medium text-white/85">
+                      {h.curriculum.card1Sub}
+                    </p>
+                  </div>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#F2C349] group-hover:text-[#141414]">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
 
-            {/* Tall Photo Card 2 */}
-            <Link
-              href="/academics#secondary"
-              className="group relative min-h-[360px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] lg:col-span-3 lg:min-h-[420px]"
-            >
-              <img
-                src="/images/science-lab.jpg"
-                alt={h.curriculum.card2Title}
-                width={500}
-                height={760}
-                loading="lazy"
-                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
-                aria-hidden="true"
-              />
-              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-[#183D3E] shadow-sm">
-                Std 9 – 12
-              </span>
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-                <div>
-                  <h3 className="text-lg font-bold leading-snug text-white">
-                    {h.curriculum.card2Title}
-                  </h3>
-                  <p className="mt-0.5 text-xs font-medium text-white/85">
-                    {h.curriculum.card2Sub}
-                  </p>
-                </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#F2C349] group-hover:text-[#141414]">
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              {/* Tall Photo Card 2 */}
+              <Link
+                href="/academics#secondary"
+                className="group relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] sm:min-h-[340px] lg:col-span-3 lg:min-h-[420px]"
+              >
+                <img
+                  src="/images/science-lab.jpg"
+                  alt={h.curriculum.card2Title}
+                  width={500}
+                  height={760}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"
+                  aria-hidden="true"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-[#183D3E] shadow-sm">
+                  Std 9 - 12
                 </span>
-              </div>
-            </Link>
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+                  <div>
+                    <h3 className="text-base font-bold leading-snug text-white sm:text-lg">
+                      {h.curriculum.card2Title}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-medium text-white/85">
+                      {h.curriculum.card2Sub}
+                    </p>
+                  </div>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#F2C349] group-hover:text-[#141414]">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </div>
 
             {/* Right 2x3 Sub-Grid: Balanced Admissions Card + 5 Interactive Editorial Wing Cards */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6 lg:gap-5">
-              <div className="flex min-h-[168px] flex-col justify-between rounded-[22px] border border-white/20 bg-black/20 p-6 shadow-inner backdrop-blur-xs">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-6">
+              <div className="col-span-2 flex min-h-[156px] flex-col justify-between rounded-[22px] border border-white/20 bg-black/20 p-5 shadow-inner backdrop-blur-xs sm:col-span-1 sm:min-h-[168px] sm:p-6">
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#F2C349]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#F2C349]" aria-hidden="true" />
@@ -900,22 +916,24 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   <Link
                     key={card.title}
                     href={sectionHashes[idx] || "/academics"}
-                    className="group flex min-h-[168px] flex-col justify-between rounded-[22px] bg-white p-6 text-left shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] motion-reduce:transition-none"
+                    className={`group flex min-h-[140px] flex-col justify-between rounded-[20px] bg-white p-4 text-left shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] motion-reduce:transition-none sm:min-h-[168px] sm:rounded-[22px] sm:p-6 ${
+                      idx === h.curriculum.cards.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                    }`}
                   >
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start justify-between gap-2">
                       <span className="text-[11px] font-bold tracking-[0.14em] text-[#A31F19] tabular-nums">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4F6F6] text-[#183D3E] transition-colors duration-200 group-hover:bg-[#183D3E] group-hover:text-[#F2C349]">
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F4F6F6] text-[#183D3E] transition-colors duration-200 group-hover:bg-[#183D3E] group-hover:text-[#F2C349] sm:h-8 sm:w-8">
+                        <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                       </span>
                     </div>
 
-                    <div className="mt-4">
-                      <p className="text-[18px] font-bold leading-snug tracking-tight text-[#183D3E] transition-colors group-hover:text-[#A31F19]">
+                    <div className="mt-3 sm:mt-4">
+                      <p className="text-[15.5px] font-bold leading-snug tracking-tight text-[#183D3E] transition-colors group-hover:text-[#A31F19] sm:text-[18px]">
                         {card.title}
                       </p>
-                      <p className="mt-1 text-xs font-medium text-[#5A6565]">{card.sub}</p>
+                      <p className="mt-0.5 text-[11px] font-medium text-[#5A6565] sm:mt-1 sm:text-xs">{card.sub}</p>
                     </div>
                   </Link>
                 );
@@ -968,17 +986,17 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
         </div>
       </section>
 
-      {/* 7. A Place to Grow — Deep Slate-Teal Peeking Horizontal Auto-Carousel */}
+      {/* 7. A Place to Grow — Deep Slate-Teal Peeking Horizontal Auto-Carousel (native snap on mobile) */}
       <section
-        className="overflow-hidden bg-[#1F4E4F] py-16 text-white lg:py-24"
+        className="overflow-hidden bg-[#1F4E4F] py-14 text-white sm:py-16 lg:py-24"
         onMouseEnter={() => setLifePaused(true)}
         onMouseLeave={() => setLifePaused(false)}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
               <p className="text-[13px] font-medium text-white/80">{h.life.eyebrow}</p>
-              <h2 className="mt-2 text-4xl font-bold leading-tight tracking-tight text-white sm:text-[42px]">
+              <h2 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-white sm:text-[42px]">
                 {h.life.heading}
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-white/85">
@@ -992,7 +1010,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
               </Link>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="hidden shrink-0 items-center gap-3 sm:flex">
               <button
                 type="button"
                 aria-label="Previous campus card"
@@ -1022,7 +1040,38 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
             </div>
           </div>
 
-          <div className="mt-10">
+          {/* Mobile: smooth thumb-swipe snap strip */}
+          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {SCHOOL_LIFE_CARDS.map((item, idx) => (
+              <Link
+                key={`mob-${item.title}`}
+                href={item.href}
+                className="flex w-[84vw] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] bg-white shadow-md"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#E9E6E1]">
+                  <img
+                    src={item.image}
+                    alt={h.life.cards[idx]?.title || item.title}
+                    width={640}
+                    height={480}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 p-5">
+                  <h3 className="text-lg font-bold text-[#232323]">
+                    {h.life.cards[idx]?.title || item.title}
+                  </h3>
+                  <p className="mt-1 text-[13.5px] leading-relaxed text-[#5A6565]">
+                    {h.life.cards[idx]?.text || item.text}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Desktop / Tablet: animated auto-carousel */}
+          <div className="mt-10 hidden sm:block">
             <div
               className="flex gap-6 transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${lifeOffset * 384}px)` }}
@@ -1031,7 +1080,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                 <Link
                   key={item.title}
                   href={item.href}
-                  className="group flex w-[85vw] shrink-0 flex-col overflow-hidden rounded-[20px] bg-white shadow-md sm:w-[360px]"
+                  className="group flex w-[360px] shrink-0 flex-col overflow-hidden rounded-[20px] bg-white shadow-md"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-[#E9E6E1]">
                     <img
@@ -1058,17 +1107,17 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
         </div>
       </section>
 
-      {/* 8. Campus Infrastructure — Pale Blush Staggered Auto-Sliding Carousel (Active card raised) */}
+      {/* 8. Campus Infrastructure — Pale Blush Staggered Auto-Sliding Carousel (native snap on mobile) */}
       <section
-        className="overflow-hidden bg-[#FCF5F5] py-16 lg:py-24"
+        className="overflow-hidden bg-[#FCF5F5] py-14 sm:py-16 lg:py-24"
         onMouseEnter={() => setInfraPaused(true)}
         onMouseLeave={() => setInfraPaused(false)}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
               <p className="text-[13px] font-medium text-[#5A6565]">{h.infra.eyebrow}</p>
-              <h2 className="mt-2 text-4xl font-bold leading-tight tracking-tight text-[#A31F19] sm:text-[42px]">
+              <h2 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-[#A31F19] sm:text-[42px]">
                 {h.infra.heading}
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#5A6565]">
@@ -1082,7 +1131,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
               </Link>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="hidden shrink-0 items-center gap-3 sm:flex">
               <button
                 type="button"
                 aria-label="Previous infrastructure photo"
@@ -1103,9 +1152,37 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
               </button>
             </div>
           </div>
+
+          {/* Mobile: uniform thumb-swipe snap strip */}
+          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {INFRA_CARDS.map((card) => {
+              const label = h.infra.titles[card.title] || card.title;
+              return (
+                <Link
+                  key={`mob-${card.title}`}
+                  href="/campus"
+                  className="relative w-[84vw] shrink-0 snap-start overflow-hidden rounded-[20px] bg-[#183D3E] shadow-md"
+                >
+                  <img
+                    src={card.image}
+                    alt={label}
+                    width={600}
+                    height={450}
+                    loading="lazy"
+                    className="h-[270px] w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                  <p className="absolute inset-x-0 bottom-0 p-4 text-base font-bold text-white">
+                    {label}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Desktop / Tablet: staggered raised active-card carousel */}
+        <div className="mx-auto mt-10 hidden max-w-7xl px-4 sm:block sm:px-6 lg:px-8">
           <div
             className="flex min-h-[400px] items-end gap-5 transition-transform duration-500 ease-out"
             style={{ transform: `translateX(-${Math.max(0, Math.min(infraIdx, INFRA_CARDS.length - 1)) * 380}px)` }}
@@ -1118,7 +1195,7 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
                   key={card.title}
                   href="/campus"
                   onMouseEnter={() => setInfraIdx(idx)}
-                  className={`group relative w-[84vw] shrink-0 overflow-hidden rounded-[20px] bg-[#183D3E] transition-all duration-500 sm:w-[360px] ${
+                  className={`group relative w-[360px] shrink-0 overflow-hidden rounded-[20px] bg-[#183D3E] transition-all duration-500 ${
                     isActive ? "shadow-xl" : "opacity-90 hover:opacity-100"
                   }`}
                 >
@@ -1142,6 +1219,212 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
           </div>
         </div>
       </section>
+
+      {/* 8B. Student Achievements Showcase — Split Editorial Slider (matches reference) */}
+      {(() => {
+        const achSlides =
+          achievements.length > 0
+            ? achievements.map((a) => ({
+                id: a.id,
+                eyebrow: `${a.category} · ${a.year}`,
+                heading: a.title,
+                sub1: a.studentName,
+                sub2: a.standard,
+                image: a.photoUrl || "/images/sports-ground.jpg",
+                href: "/results",
+              }))
+            : [
+                {
+                  id: "pillar-board",
+                  eyebrow: "GSEB Boards · Kesharpura",
+                  heading: "Academic Excellence,\nStrong Foundations",
+                  sub1: "Std 10 & Std 12 Preparation",
+                  sub2: "Science, Arts & Commerce Streams at Ashish Vidhyalay",
+                  image: "/images/classroom.jpg",
+                  href: "/results",
+                },
+                {
+                  id: "pillar-science",
+                  eyebrow: "Practical Learning",
+                  heading: "Science & Innovation,\nHands-On Discovery",
+                  sub1: "Modern School Laboratories",
+                  sub2: "Physics, Chemistry, Biology & Mathematics",
+                  image: "/images/science-lab.jpg",
+                  href: "/papers",
+                },
+                {
+                  id: "pillar-sports",
+                  eyebrow: "Athletics & Teamwork",
+                  heading: "Young Achievers,\nChampions On the Field",
+                  sub1: "Sports & Daily Discipline",
+                  sub2: "Building focus, fitness, and confidence every day",
+                  image: "/images/sports-ground.jpg",
+                  href: "/campus",
+                },
+                {
+                  id: "pillar-cultural",
+                  eyebrow: "Co-Curricular Life",
+                  heading: "Creativity & Culture,\nGrowing Together",
+                  sub1: "School Celebrations & Events",
+                  sub2: "Annual programs, assemblies, and student activities",
+                  image: "/images/bal-vatika.jpg",
+                  href: "/news",
+                },
+              ];
+        const safeAchIdx = achIdx % achSlides.length;
+        const activeSlide = achSlides[safeAchIdx];
+
+        return (
+          <section
+            className="bg-white py-14 sm:py-16 lg:py-24"
+            aria-labelledby="achievements-heading"
+            onMouseEnter={() => setAchPaused(true)}
+            onMouseLeave={() => setAchPaused(false)}
+          >
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#A31F19]">
+                    {locale === "gu"
+                      ? "વિદ્યાર્થી ગૌરવ"
+                      : locale === "hi"
+                        ? "विद्यार्थी गौरव"
+                        : "Student Achievements"}
+                  </p>
+                  <h2
+                    id="achievements-heading"
+                    className="mt-1.5 text-3xl font-bold tracking-tight text-[#183D3E] sm:text-4xl"
+                  >
+                    {locale === "gu"
+                      ? "અમારા ગૌરવશાળી વિદ્યાર્થીઓ"
+                      : locale === "hi"
+                        ? "हमारी विद्यार्थी उपलब्धियाँ"
+                        : "Spotlight & Achievements"}
+                  </h2>
+                </div>
+                <Link
+                  href="/results"
+                  className="inline-flex w-fit items-center gap-1.5 border-b-2 border-[#A31F19] pb-0.5 text-sm font-semibold text-[#A31F19] transition-colors hover:border-[#183D3E] hover:text-[#183D3E]"
+                >
+                  {locale === "gu" ? "પરિણામ જુઓ" : locale === "hi" ? "परिणाम देखें" : "View Exam Results"}
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              {/* Branded Split Showcase Card — clean editorial layout, restrained palette */}
+              <div className="relative overflow-hidden rounded-[20px] bg-[#183D3E] shadow-md sm:rounded-[24px]">
+                <div
+                  key={activeSlide.id}
+                  className="grid grid-cols-1 items-stretch lg:grid-cols-12"
+                >
+                  {/* Left Branded Slate-Teal Panel */}
+                  <div className="order-2 flex flex-col justify-between p-6 sm:p-10 lg:order-1 lg:col-span-6 lg:p-12">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F2C349]">
+                        {activeSlide.eyebrow}
+                      </p>
+
+                      <h3 className="mt-3 text-2xl font-bold leading-[1.15] tracking-tight text-white sm:text-[34px]">
+                        {activeSlide.heading.split("\n").map((line, i) => (
+                          <span
+                            key={line}
+                            className={
+                              i > 0
+                                ? "mt-0.5 block italic text-[#F2C349]"
+                                : "block text-white"
+                            }
+                          >
+                            {line}
+                          </span>
+                        ))}
+                      </h3>
+
+                      <div className="mt-6">
+                        <p className="text-sm font-semibold text-white sm:text-[15px]">
+                          {activeSlide.sub1}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-white/80">
+                          {activeSlide.sub2}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+                      <Link
+                        href={activeSlide.href}
+                        className="inline-flex min-h-[42px] items-center rounded-full bg-[#F2C349] px-6 text-xs font-extrabold uppercase tracking-wider text-[#141414] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349]"
+                      >
+                        Explore More
+                      </Link>
+
+                      <div className="flex items-center gap-3">
+                        {achSlides.length > 1 && (
+                          <div className="flex items-center gap-1.5" role="tablist" aria-label="Achievement slides">
+                            {achSlides.map((s, i) => (
+                              <button
+                                key={s.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={i === safeAchIdx}
+                                aria-label={`Slide ${i + 1}`}
+                                onClick={() => setAchIdx(i)}
+                                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] ${
+                                  i === safeAchIdx
+                                    ? "w-6 bg-[#F2C349]"
+                                    : "w-2 bg-white/30 hover:bg-white/60"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        )}
+
+                        {achSlides.length > 1 && (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              aria-label="Previous achievement"
+                              onClick={() =>
+                                setAchIdx((prev) => (prev - 1 + achSlides.length) % achSlides.length)
+                              }
+                              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-[#F2C349] hover:bg-[#F2C349] hover:text-[#141414] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349]"
+                            >
+                              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Next achievement"
+                              onClick={() => setAchIdx((prev) => (prev + 1) % achSlides.length)}
+                              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-[#F2C349] hover:bg-[#F2C349] hover:text-[#141414] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349]"
+                            >
+                              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Full-Bleed Photo Panel — crisp photo with minimal edge transition */}
+                  <div className="relative order-1 min-h-[240px] overflow-hidden bg-[#123031] sm:min-h-[320px] lg:order-2 lg:col-span-6 lg:min-h-[420px]">
+                    <img
+                      src={activeSlide.image}
+                      alt={activeSlide.heading.replace("\n", " ")}
+                      width={760}
+                      height={500}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-y-0 left-0 hidden w-20 bg-gradient-to-r from-[#183D3E] to-transparent lg:block"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 9. Events, News & Activities — Soft Ice-Teal Smooth Sliding Carousel */}
       <section className="overflow-hidden bg-[#F0F6F6] py-16 lg:py-24">

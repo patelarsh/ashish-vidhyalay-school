@@ -242,11 +242,11 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
 
       {/* Bottom Copyright Strip */}
       <div className="relative z-10 border-t border-white/15 bg-[#123031]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 pr-16 text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pr-20 lg:px-8 lg:pr-24">
-          <p>
-            © {year} {settings.schoolName} (Shree Unnati Edu Trust)
-            <span className="mx-2 text-white/40" aria-hidden="true">•</span>
-            <span>
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2.5 px-4 pb-20 pt-5 text-center text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:py-5 sm:pl-20 sm:pr-20 sm:text-left lg:px-8 lg:pr-24">
+          <div className="flex flex-col items-center gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+            <span>© {year} {settings.schoolName} (Shree Unnati Edu Trust)</span>
+            <span className="hidden text-white/40 sm:inline" aria-hidden="true">•</span>
+            <span className="whitespace-nowrap">
               Developed By{" "}
               <a
                 href="https://spaceon.in"
@@ -257,7 +257,7 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
                 SpaceOn Technology
               </a>
             </span>
-          </p>
+          </div>
           <div className="flex items-center gap-3">
             <Link href="/about" className="hover:text-[#F2C349] hover:underline">
               About

@@ -19,6 +19,10 @@ export default function HomePage() {
   const slides = [...store.slides]
     .filter((s) => s.isActive)
     .sort((a, b) => a.displayOrder - b.displayOrder);
+  const achievements = [...(store.achievements || [])]
+    .filter((a) => a.isPublished)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
+    .slice(0, 8);
 
   return (
     <HomeClient
@@ -27,6 +31,7 @@ export default function HomePage() {
       notices={notices}
       events={events}
       routes={routes}
+      achievements={achievements}
     />
   );
 }
