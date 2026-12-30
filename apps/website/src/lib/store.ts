@@ -357,6 +357,7 @@ function createInitialStore(): SchoolCmsStore {
     papers: [],
     results: [],
     resultSheets: [],
+    notifications: [],
     routes: [
       {
         id: crypto.randomUUID(),
@@ -411,6 +412,10 @@ export function readStore(): SchoolCmsStore {
   }
   if (!Array.isArray(parsed.resultSheets)) {
     parsed.resultSheets = [];
+    dirty = true;
+  }
+  if (!Array.isArray(parsed.notifications)) {
+    parsed.notifications = [];
     dirty = true;
   }
   if (dirty) {

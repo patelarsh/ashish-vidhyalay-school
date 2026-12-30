@@ -137,6 +137,21 @@ export interface ContactInquiry {
 
 export type ExamType = "BOARD" | "ANNUAL" | "FIRST_TERM" | "SECOND_TERM" | "UNIT_TEST";
 
+export type NotificationLevel = "INFO" | "IMPORTANT" | "URGENT";
+
+export interface PushNotification {
+  id: string;
+  title?: string;
+  message?: string;
+  level: NotificationLevel;
+  imageUrl?: string;
+  linkLabel?: string;
+  linkUrl?: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface ExamPaper {
   id: string;
   title: string;
@@ -189,6 +204,7 @@ export interface SchoolCmsStore {
   papers: ExamPaper[];
   results: ResultRecord[];
   resultSheets: ResultSheet[];
+  notifications: PushNotification[];
   routes: TransportRoutePublic[];
   admissions: AdmissionApplication[];
   inquiries: ContactInquiry[];

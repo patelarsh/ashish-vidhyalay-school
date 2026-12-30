@@ -12,6 +12,7 @@ import { AdmissionFloatTab } from "@/components/AdmissionFloatTab";
 import { CallFloatButton } from "@/components/CallFloatButton";
 import { ScrollRevealInit } from "@/components/ScrollRevealInit";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { LiveNotificationToast } from "@/components/LiveNotificationToast";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             academicYear={settings.academicYear}
             isOpen={settings.admissionsOpen}
           />
+          <LiveNotificationToast />
           <ScrollToTop />
         </LocaleProvider>
       </body>

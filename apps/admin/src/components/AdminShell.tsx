@@ -20,6 +20,7 @@ import {
   SlidersHorizontal,
   FileText,
   Award,
+  Megaphone,
 } from "lucide-react";
 
 const NAV_GROUPS = [
@@ -36,6 +37,7 @@ const NAV_GROUPS = [
     items: [
       { href: "/slides", label: "Hero Slides", icon: SlidersHorizontal },
       { href: "/notices", label: "Notices", icon: Bell },
+      { href: "/notifications", label: "Push Alerts", icon: Megaphone },
       { href: "/events", label: "Events", icon: Calendar },
       { href: "/faculty", label: "Faculty", icon: Users },
       { href: "/gallery", label: "Gallery", icon: Images },

@@ -716,10 +716,34 @@ export function HomeClient({ settings, slides, notices, events }: HomeClientProp
 
       {/* 5. Curriculum and Co-curricular — Elevated Asymmetric Heritage Crimson Band */}
       <section
-        className="bg-gradient-to-br from-[#A31F19] to-[#7D1611] py-16 text-white lg:py-24"
+        className="relative overflow-hidden bg-gradient-to-br from-[#A31F19] to-[#7D1611] py-16 text-white lg:py-24"
         aria-labelledby="curriculum-heading"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Subtle decorative geometric background motifs */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 240 240"
+          className="pointer-events-none absolute -right-20 -top-16 h-72 w-72 text-white opacity-[0.05] sm:h-96 sm:w-96"
+          fill="currentColor"
+        >
+          <path d="M100 10h40v220h-40zM10 100h220v40H10z" />
+          <path d="M100 10h40v220h-40z" transform="rotate(45 120 120)" />
+          <path d="M100 10h40v220h-40z" transform="rotate(-45 120 120)" />
+        </svg>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-white opacity-[0.045]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 120"
+          className="pointer-events-none absolute bottom-0 left-[44%] h-24 w-36 text-white opacity-[0.04]"
+          fill="currentColor"
+        >
+          <polygon points="90,0 180,120 0,120" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#F2C349]">

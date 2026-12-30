@@ -9,8 +9,8 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
 
   return (
     <div className="bg-white px-2 pt-3 sm:px-3 sm:pt-4">
-      <footer className="overflow-hidden rounded-t-[20px] bg-[#183D3E] text-white shadow-lg sm:rounded-t-[28px]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <footer className="relative overflow-hidden rounded-t-[20px] bg-[#183D3E] text-white shadow-lg sm:rounded-t-[28px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Top Quick Links Row with inset hairline divider */}
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-white/15 py-6 text-[13.5px]">
             <span className="font-bold uppercase tracking-[0.08em] text-[#F2C349]">Quick Links</span>
@@ -225,11 +225,26 @@ export function SiteFooter({ settings }: { settings: SchoolSettings }) {
         </div>
       </div>
 
+      {/* Low-transparency full-width architectural building sketch watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-[1] -mt-20 w-full overflow-hidden select-none sm:-mt-28 lg:-mt-40"
+      >
+        <img
+          src="/images/footer-building-sketch.png?v=2"
+          alt=""
+          width={1600}
+          height={520}
+          loading="lazy"
+          className="block h-auto w-full object-cover object-bottom opacity-[0.07] invert mix-blend-screen"
+        />
+      </div>
+
       {/* Bottom Copyright Strip */}
-      <div className="border-t border-white/15 bg-[#123031]">
+      <div className="relative z-10 border-t border-white/15 bg-[#123031]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 pr-16 text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pr-20 lg:px-8 lg:pr-24">
           <p>
-            © {year} {settings.schoolName}
+            © {year} {settings.schoolName} (Shree Unnati Edu Trust)
             <span className="mx-2 text-white/40" aria-hidden="true">•</span>
             <span>
               Developed By{" "}
