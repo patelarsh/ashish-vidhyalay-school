@@ -97,7 +97,7 @@ export default function FacultyPage() {
       {principal && (
         <section className="border-b border-[#DCE2E2] bg-[#F0F6F6] py-14 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <article className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 overflow-hidden border border-[#1F4E4F]/15 bg-white shadow-sm md:grid-cols-12">
+            <article className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 overflow-hidden rounded-[22px] border border-[#183D3E]/12 bg-white shadow-sm md:grid-cols-12">
               <div className="relative flex items-end justify-center overflow-hidden bg-white md:col-span-5 md:border-r md:border-[#ECEFEF]">
                 <img
                   src="/images/ashish-vidhyalay-logo.png"
@@ -116,18 +116,18 @@ export default function FacultyPage() {
                 />
               </div>
 
-              <div className="px-6 pb-8 md:col-span-7 md:py-10 md:pr-10 md:pl-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A31F19]">
+              <div className="px-6 pb-8 md:col-span-7 md:py-10 md:pl-2 md:pr-10">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#A31F19]">
                   Principal · Leadership
                 </p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1F4E4F] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#183D3E] sm:text-4xl">
                   {principal.name}
                 </h2>
                 <p className="mt-2 text-sm font-medium text-[#5A6565]">
                   {principal.qualification}
                 </p>
-                <p className="mt-5 max-w-[52ch] border-l-2 border-[#A31F19] pl-4 text-[16px] leading-[1.7] text-[#232323]">
-                  {principal.bio}
+                <p className="mt-5 max-w-[54ch] text-[15.5px] leading-[1.75] text-[#2B3535]">
+                  {principal.bio.replace(/Shri Unnati/g, "Shree Unnati")}
                 </p>
               </div>
             </article>
@@ -174,7 +174,7 @@ export default function FacultyPage() {
                       return (
                         <article
                           key={member.id}
-                          className="group flex flex-col overflow-hidden border border-[#DCE2E2] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+                          className="group flex flex-col overflow-hidden rounded-[20px] border border-[#DCE2E2] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                         >
                           {/* Full-bleed edge-to-edge clean portrait frame with school crest badge */}
                           <div className="relative aspect-[4/5] w-full overflow-hidden bg-white">
@@ -215,13 +215,12 @@ export default function FacultyPage() {
                             )}
                           </div>
 
-                          {/* Crisp crimson divider + solid slate-teal nameplate */}
-                          <div className="h-[3px] w-full bg-[#A31F19]" aria-hidden="true" />
-                          <div className="flex flex-1 flex-col bg-[#1F4E4F] px-5 py-4 text-white">
-                            <h3 className="text-[16.5px] font-bold leading-snug text-white">
+                          {/* Solid slate-teal nameplate matching Ashish Vidhyalay theme */}
+                          <div className="flex flex-1 flex-col bg-[#183D3E] px-5 py-4 text-white">
+                            <h3 className="text-[16px] font-bold leading-snug text-white">
                               {member.name}
                             </h3>
-                            <p className="mt-0.5 text-xs font-medium text-[#F4D6D4]">
+                            <p className="mt-0.5 text-xs font-semibold text-[#F2C349]">
                               {member.designation}
                             </p>
                             <p className="mt-auto pt-3 text-xs text-white/75">

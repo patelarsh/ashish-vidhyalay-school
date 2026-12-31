@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { readStore } from "@/lib/store";
 import { PageHero } from "@/components/PageHero";
 
@@ -21,7 +21,7 @@ export default function WelcomeAddressPage() {
 
       <section className="bg-[#FAF8F5] py-14 lg:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <article className="border border-[#DCE2E2] bg-white p-8 shadow-sm sm:p-12">
+          <article className="rounded-[24px] border border-[#DCE2E2] bg-white p-7 sm:p-12 lg:p-14">
             <div className="flex flex-col items-start gap-5 border-b border-[#E5E8E8] pb-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A31F19]">
@@ -40,7 +40,7 @@ export default function WelcomeAddressPage() {
               />
             </div>
 
-            <div className="mt-8 space-y-5 text-[16.5px] leading-[1.8] text-[#232323]">
+            <div className="mt-8 space-y-5 max-w-[65ch] text-[16px] leading-[1.8] text-[#2B3535]">
               <p className="font-medium text-[#1F4E4F]">Dear Parent,</p>
 
               <p>
@@ -88,23 +88,22 @@ export default function WelcomeAddressPage() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/admissions"
-                className="inline-flex min-h-[44px] items-center gap-2 bg-[#A31F19] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#871712]"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-[#183D3E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#A31F19]"
               >
                 Apply for Admission
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/about"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#1F4E4F] px-5 text-sm font-semibold text-[#1F4E4F] transition-colors hover:bg-[#F0F6F6]"
+                href="/our-story"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[#183D3E]/30 px-6 text-sm font-semibold text-[#183D3E] transition-colors hover:border-[#183D3E] hover:bg-[#F0F6F6]"
               >
-                About Our School
+                Our Founding Story
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#DCE2E2] px-5 text-sm font-semibold text-[#232323] transition-colors hover:bg-[#FAF8F5]"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[#DCE2E2] px-6 text-sm font-semibold text-[#232323] transition-colors hover:bg-[#FAF8F5]"
               >
                 Plan a Campus Visit
               </Link>

@@ -63,7 +63,7 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search subject or title..."
-              className="min-h-[44px] w-full border border-[#DCE2E2] bg-white pl-9 pr-3 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#DCE2E2] bg-white pl-9 pr-3 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
             />
           </div>
 
@@ -71,7 +71,7 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
             aria-label="Filter by standard"
             value={standard}
             onChange={(e) => setStandard(e.target.value)}
-            className="min-h-[44px] w-full border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
           >
             <option value="ALL">All Standards</option>
             {standards.map((s) => (
@@ -85,7 +85,7 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
             aria-label="Filter by year"
             value={year}
             onChange={(e) => setYear(e.target.value)}
-            className="min-h-[44px] w-full border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
           >
             <option value="ALL">All Years</option>
             {years.map((y) => (
@@ -99,7 +99,7 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
             aria-label="Filter by exam type"
             value={examType}
             onChange={(e) => setExamType(e.target.value as "ALL" | ExamType)}
-            className="min-h-[44px] w-full border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
           >
             <option value="ALL">All Exam Types</option>
             {Object.entries(EXAM_TYPE_LABELS).map(([k, label]) => (
@@ -112,9 +112,9 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
 
         {/* Results */}
         {initialPapers.length === 0 ? (
-          <div className="mt-8 border border-[#DCE2E2] bg-white p-10 text-center">
-            <FileText className="mx-auto h-10 w-10 text-[#1F4E4F]/40" aria-hidden="true" />
-            <h2 className="mt-3 text-xl font-bold text-[#1F4E4F]">
+          <div className="mt-8 rounded-[22px] border border-[#DCE2E2] bg-white p-10 text-center shadow-xs">
+            <FileText className="mx-auto h-10 w-10 text-[#183D3E]/40" aria-hidden="true" />
+            <h2 className="mt-3 text-xl font-bold text-[#183D3E]">
               No exam papers uploaded yet
             </h2>
             <p className="mt-1.5 text-sm text-[#5A6565]">
@@ -122,7 +122,7 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
             </p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="mt-8 border border-[#DCE2E2] bg-white p-8 text-center text-sm text-[#4F5B5B]">
+          <div className="mt-8 rounded-[22px] border border-[#DCE2E2] bg-white p-8 text-center text-sm text-[#4F5B5B]">
             No exam papers match your selected filters.
           </div>
         ) : (
@@ -130,21 +130,21 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
             {filtered.map((paper) => (
               <article
                 key={paper.id}
-                className="flex flex-col border border-[#DCE2E2] bg-white p-6 transition-shadow hover:shadow-md"
+                className="flex flex-col rounded-[20px] border border-[#DCE2E2] bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em]">
-                    <span className="bg-[#FCF5F5] px-2 py-0.5 text-[#A31F19]">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em]">
+                    <span className="rounded-full bg-[#FCF5F5] px-2.5 py-1 text-[#A31F19]">
                       {paper.standard}
                     </span>
-                    <span className="bg-[#F0F6F6] px-2 py-0.5 text-[#1F4E4F]">
+                    <span className="rounded-full bg-[#F0F6F6] px-2.5 py-1 text-[#183D3E]">
                       {paper.year}
                     </span>
                   </div>
-                  <FileText className="h-5 w-5 shrink-0 text-[#1F4E4F]" aria-hidden="true" />
+                  <FileText className="h-5 w-5 shrink-0 text-[#183D3E]" aria-hidden="true" />
                 </div>
 
-                <h2 className="mt-3.5 text-lg font-bold leading-snug text-[#1F4E4F]">
+                <h2 className="mt-3.5 text-lg font-bold leading-snug text-[#183D3E]">
                   {paper.title}
                 </h2>
                 <p className="mt-1.5 text-xs font-medium text-[#5A6565]">
@@ -155,7 +155,7 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
                   <a
                     href={paper.fileUrl}
                     download={paper.fileName || undefined}
-                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 bg-[#A31F19] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#871712]"
+                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-full bg-[#183D3E] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#A31F19]"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     Download
@@ -164,7 +164,7 @@ export function PapersClient({ initialPapers }: { initialPapers: ExamPaper[] }) 
                     href={paper.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-[#1F4E4F] px-3.5 text-xs font-semibold text-[#1F4E4F] transition-colors hover:bg-[#1F4E4F] hover:text-white"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[#183D3E]/30 px-4 text-xs font-semibold text-[#183D3E] transition-colors hover:border-[#183D3E] hover:bg-[#F0F6F6]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     View

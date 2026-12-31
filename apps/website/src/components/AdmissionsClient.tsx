@@ -250,7 +250,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Official Admission Registration Form */}
-          <div className="border border-[#DCE2E2] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8">
+          <div className="rounded-[24px] border border-[#DCE2E2] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8">
             <div className="flex flex-col gap-4 border-b border-[#E5E8E8] pb-5 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A31F19]">
@@ -270,7 +270,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
 
               {/* Direct Form Language Switcher: English / ગુજરાતી */}
               <div
-                className="inline-flex shrink-0 self-start border border-[#1F4E4F]/30 bg-[#F0F6F6] p-1"
+                className="inline-flex shrink-0 self-start rounded-full border border-[#183D3E]/25 bg-[#F0F6F6] p-1"
                 role="group"
                 aria-label="Admission form language"
               >
@@ -278,10 +278,10 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                   type="button"
                   aria-pressed={formLang === "en"}
                   onClick={() => setFormLang("en")}
-                  className={`min-h-[36px] px-3.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-full px-4 text-xs font-semibold transition-colors ${
                     formLang === "en"
-                      ? "bg-[#1F4E4F] text-white"
-                      : "text-[#1F4E4F] hover:bg-white/70"
+                      ? "bg-[#183D3E] text-[#F2C349]"
+                      : "text-[#183D3E] hover:bg-white/70"
                   }`}
                 >
                   English
@@ -290,10 +290,10 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                   type="button"
                   aria-pressed={formLang === "gu"}
                   onClick={() => setFormLang("gu")}
-                  className={`min-h-[36px] px-3.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-full px-4 text-xs font-semibold transition-colors ${
                     formLang === "gu"
-                      ? "bg-[#1F4E4F] text-white"
-                      : "text-[#1F4E4F] hover:bg-white/70"
+                      ? "bg-[#183D3E] text-[#F2C349]"
+                      : "text-[#183D3E] hover:bg-white/70"
                   }`}
                 >
                   ગુજરાતી
@@ -410,8 +410,8 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                 )}
 
                 {/* 0. Student Passport Photo Upload */}
-                <div className="flex flex-col gap-4 border border-[#DCE2E2] bg-[#FAF8F5] p-4 sm:flex-row sm:items-center">
-                  <div className="flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden border-2 border-dashed border-[#1F4E4F]/40 bg-white">
+                <div className="flex flex-col gap-4 rounded-2xl border border-[#DCE2E2] bg-[#FAF8F5] p-4 sm:flex-row sm:items-center">
+                  <div className="flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-[#183D3E]/30 bg-white">
                     {photoPreview ? (
                       <img
                         src={photoPreview}
@@ -454,7 +454,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                       <button
                         type="button"
                         onClick={() => photoInputRef.current?.click()}
-                        className="inline-flex min-h-[38px] items-center gap-2 border border-[#1F4E4F] bg-white px-4 text-xs font-semibold text-[#1F4E4F] transition-colors hover:bg-[#1F4E4F] hover:text-white"
+                        className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#183D3E]/30 bg-white px-4 text-xs font-semibold text-[#183D3E] transition-colors hover:bg-[#183D3E] hover:text-white"
                       >
                         <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                         {photoPreview
@@ -469,7 +469,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                         <button
                           type="button"
                           onClick={clearPhoto}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 border border-red-200 bg-white px-3 text-xs font-semibold text-red-700 hover:bg-red-50"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 text-xs font-semibold text-red-700 hover:bg-red-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           {isGu ? "દૂર કરો" : "Remove"}
@@ -499,7 +499,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                     required
                     value={form.applyingForGrade}
                     onChange={(e) => setForm({ ...form, applyingForGrade: e.target.value })}
-                    className="mt-1.5 min-h-[46px] w-full border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                    className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                   >
                     {GRADES.map((g) => (
                       <option key={g.value} value={g.value}>
@@ -528,7 +528,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                     placeholder={
                       isGu ? "અટક નામ પિતાનું નામ" : "Surname  First Name  Father's Name"
                     }
-                    className="mt-1.5 min-h-[46px] w-full border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                    className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                   />
                 </div>
 
@@ -547,9 +547,9 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                       ).map((opt) => (
                         <label
                           key={opt.value}
-                          className={`flex min-h-[46px] cursor-pointer items-center gap-2.5 border px-3.5 text-sm font-medium transition-colors ${
+                          className={`flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 text-sm font-medium transition-colors ${
                             form.gender === opt.value
-                              ? "border-[#1F4E4F] bg-[#F0F6F6] text-[#1F4E4F]"
+                              ? "border-[#183D3E] bg-[#F0F6F6] text-[#183D3E]"
                               : "border-[#DCE2E2] bg-white text-[#4F5B5B]"
                           }`}
                         >
@@ -580,7 +580,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                       required
                       value={form.dateOfBirth}
                       onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })}
-                      className="mt-1.5 min-h-[46px] w-full border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -602,7 +602,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                     value={form.guardianPhone}
                     onChange={(e) => setForm({ ...form, guardianPhone: e.target.value })}
                     placeholder="e.g., 9876543210"
-                    className="mt-1.5 min-h-[46px] w-full border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                    className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                   />
                 </div>
 
@@ -621,7 +621,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                       id="village"
                       value={form.village}
                       onChange={(e) => setForm({ ...form, village: e.target.value })}
-                      className="mt-1.5 min-h-[46px] w-full border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                     >
                       <option value="">
                         {isGu ? "ગામ પસંદ કરો..." : "Select village..."}
@@ -649,7 +649,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                       value={form.otherVillage}
                       onChange={(e) => setForm({ ...form, otherVillage: e.target.value })}
                       placeholder={isGu ? "ગામ અને તાલુકાનું નામ" : "Village & Taluka name"}
-                      className="mt-1.5 min-h-[46px] w-full border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3.5 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -673,7 +673,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                         value={form.guardianName}
                         onChange={(e) => setForm({ ...form, guardianName: e.target.value })}
                         placeholder={isGu ? "પિતા / માતાનું નામ" : "Father / Mother name"}
-                        className="mt-1 min-h-[42px] w-full border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                        className="mt-1 min-h-[42px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -689,14 +689,14 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                         value={form.previousSchool}
                         onChange={(e) => setForm({ ...form, previousSchool: e.target.value })}
                         placeholder={isGu ? "અગાઉની શાળાનું નામ" : "If transferring from another school"}
-                        className="mt-1 min-h-[42px] w-full border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#1F4E4F] focus:outline-none"
+                        className="mt-1 min-h-[42px] w-full rounded-xl border border-[#DCE2E2] bg-white px-3 text-sm text-[#232323] focus:border-[#183D3E] focus:outline-none"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* School Bus Transport Option */}
-                <div className="border border-[#DCE2E2] bg-[#F0F6F6] p-4">
+                <div className="rounded-xl border border-[#DCE2E2] bg-[#F0F6F6] p-4">
                   <label className="flex items-center gap-3 text-sm font-medium text-[#1F4E4F]">
                     <input
                       type="checkbox"
@@ -741,7 +741,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="min-h-[48px] w-full bg-[#A31F19] px-8 text-sm font-semibold text-white transition-colors hover:bg-[#871712] disabled:opacity-60 sm:w-auto"
+                  className="min-h-[48px] w-full rounded-full bg-[#183D3E] px-8 text-sm font-bold text-[#F2C349] shadow-sm transition-colors hover:bg-[#A31F19] hover:text-white disabled:opacity-60 sm:w-auto"
                 >
                   {submitting
                     ? isGu
@@ -757,7 +757,7 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
 
           {/* Sidebar: Status Checker + Helpline */}
           <div className="space-y-6 lg:col-span-4">
-            <aside id="status" className="border border-[#DCE2E2] bg-white p-6">
+            <aside id="status" className="rounded-[24px] border border-[#DCE2E2] bg-white p-6 shadow-sm">
               <h2 className="text-xl font-bold text-[#1F4E4F]">
                 {t.admissions.checkStatusTitle}
               </h2>
@@ -776,13 +776,13 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
                     value={statusCode}
                     onChange={(e) => setStatusCode(e.target.value)}
                     placeholder="ADM-2026-XXXXXX"
-                    className="min-h-[44px] w-full border border-[#DCE2E2] px-3 font-mono text-sm uppercase focus:border-[#1F4E4F] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#DCE2E2] px-3.5 font-mono text-sm uppercase focus:border-[#183D3E] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={checkingStatus}
-                  className="min-h-[44px] w-full border border-[#1F4E4F] bg-[#F0F6F6] px-4 text-sm font-semibold text-[#1F4E4F] hover:bg-[#1F4E4F] hover:text-white disabled:opacity-60"
+                  className="min-h-[44px] w-full rounded-full border border-[#183D3E]/30 bg-[#F0F6F6] px-4 text-sm font-semibold text-[#183D3E] transition-colors hover:bg-[#183D3E] hover:text-white disabled:opacity-60"
                 >
                   {checkingStatus ? "Checking..." : t.admissions.checkButton}
                 </button>
@@ -812,8 +812,8 @@ export function AdmissionsClient({ settings, routes }: AdmissionsClientProps) {
               )}
             </aside>
 
-            <aside className="bg-[#1F4E4F] p-6 text-white">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F4D6D4]">
+            <aside className="rounded-[24px] bg-[#183D3E] p-6 text-white shadow-md">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F2C349]">
                 Admission Helpline
               </p>
               <h3 className="mt-1.5 text-lg font-bold">Need Help?</h3>

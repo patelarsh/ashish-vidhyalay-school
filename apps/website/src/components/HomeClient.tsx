@@ -71,7 +71,7 @@ const SCHOOL_LIFE_CARDS = [
   {
     title: "Ashish Bal-Vatika",
     text: "Dedicated outdoor swings and play space for our youngest learners.",
-    image: "/images/bal-vatika.jpg",
+    image: "/images/bal-vatika-playground.jpg",
     href: "/campus",
   },
   {
@@ -80,16 +80,6 @@ const SCHOOL_LIFE_CARDS = [
     image: "/images/school-buses.jpg",
     href: "/transport",
   },
-];
-
-const INFRA_CARDS = [
-  { title: "Main Campus Courtyard", image: "/images/hero-campus.jpg", tall: false },
-  { title: "Library Reading Hall", image: "/images/library.jpg", tall: true },
-  { title: "Science Laboratory", image: "/images/science-lab.jpg", tall: false },
-  { title: "Outdoor Sports Ground", image: "/images/sports-ground.jpg", tall: true },
-  { title: "Ashish Bal-Vatika", image: "/images/bal-vatika.jpg", tall: false },
-  { title: "School Bus Fleet", image: "/images/school-buses.jpg", tall: true },
-  { title: "Sunlit Classrooms", image: "/images/classroom.jpg", tall: false },
 ];
 
 export function HomeClient({ settings, slides, notices, events, achievements }: HomeClientProps) {
@@ -111,8 +101,6 @@ export function HomeClient({ settings, slides, notices, events, achievements }: 
   const [noticeBarIdx, setNoticeBarIdx] = useState(0);
   const [lifeOffset, setLifeOffset] = useState(0);
   const [lifePaused, setLifePaused] = useState(false);
-  const [infraIdx, setInfraIdx] = useState(0);
-  const [infraPaused, setInfraPaused] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
   const [achIdx, setAchIdx] = useState(0);
   const [achPaused, setAchPaused] = useState(false);
@@ -175,14 +163,6 @@ export function HomeClient({ settings, slides, notices, events, achievements }: 
     }, 4200);
     return () => window.clearInterval(t);
   }, [lifePaused]);
-
-  useEffect(() => {
-    if (infraPaused) return;
-    const t = window.setInterval(() => {
-      setInfraIdx((prev) => (prev + 1) % INFRA_CARDS.length);
-    }, 3500);
-    return () => window.clearInterval(t);
-  }, [infraPaused]);
 
   const achSlideCount = achievements.length > 0 ? achievements.length : 4;
   useEffect(() => {
@@ -823,7 +803,7 @@ export function HomeClient({ settings, slides, notices, events, achievements }: 
                 className="group relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] sm:min-h-[340px] lg:col-span-3 lg:min-h-[420px]"
               >
                 <img
-                  src="/images/bal-vatika.jpg"
+                  src="/images/bal-vatika.jpg?v=2"
                   alt={h.curriculum.card1Title}
                   width={500}
                   height={760}
@@ -858,7 +838,7 @@ export function HomeClient({ settings, slides, notices, events, achievements }: 
                 className="group relative min-h-[260px] overflow-hidden rounded-[22px] bg-[#183D3E] shadow-lg ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2C349] sm:min-h-[340px] lg:col-span-3 lg:min-h-[420px]"
               >
                 <img
-                  src="/images/science-lab.jpg"
+                  src="/images/science-lab.jpg?v=2"
                   alt={h.curriculum.card2Title}
                   width={500}
                   height={760}
@@ -1114,119 +1094,6 @@ export function HomeClient({ settings, slides, notices, events, achievements }: 
                 </Link>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Campus Infrastructure — Pale Blush Staggered Auto-Sliding Carousel (native snap on mobile) */}
-      <section
-        className="overflow-hidden bg-[#FCF5F5] py-14 sm:py-16 lg:py-24"
-        onMouseEnter={() => setInfraPaused(true)}
-        onMouseLeave={() => setInfraPaused(false)}
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-xl">
-              <p className="text-[13px] font-medium text-[#5A6565]">{h.infra.eyebrow}</p>
-              <h2 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-[#A31F19] sm:text-[42px]">
-                {h.infra.heading}
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#5A6565]">
-                {h.infra.body}
-              </p>
-              <Link
-                href="/campus"
-                className="mt-5 inline-block border-b border-[#A31F19] pb-0.5 text-sm font-semibold text-[#A31F19] hover:opacity-75"
-              >
-                {h.infra.cta}
-              </Link>
-            </div>
-
-            <div className="hidden shrink-0 items-center gap-3 sm:flex">
-              <button
-                type="button"
-                aria-label="Previous infrastructure photo"
-                onClick={() =>
-                  setInfraIdx((prev) => (prev - 1 + INFRA_CARDS.length) % INFRA_CARDS.length)
-                }
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#A31F19] shadow-sm transition-colors hover:bg-[#A31F19] hover:text-white"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next infrastructure photo"
-                onClick={() => setInfraIdx((prev) => (prev + 1) % INFRA_CARDS.length)}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#A31F19] shadow-sm transition-colors hover:bg-[#A31F19] hover:text-white"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile: uniform thumb-swipe snap strip */}
-          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {INFRA_CARDS.map((card) => {
-              const label = h.infra.titles[card.title] || card.title;
-              return (
-                <Link
-                  key={`mob-${card.title}`}
-                  href="/campus"
-                  className="relative w-[84vw] shrink-0 snap-start overflow-hidden rounded-[20px] bg-[#183D3E] shadow-md"
-                >
-                  <img
-                    src={card.image}
-                    alt={label}
-                    width={600}
-                    height={450}
-                    loading="lazy"
-                    className="h-[270px] w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                  <p className="absolute inset-x-0 bottom-0 p-4 text-base font-bold text-white">
-                    {label}
-                  </p>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Desktop / Tablet: staggered raised active-card carousel */}
-        <div className="mx-auto mt-10 hidden max-w-7xl px-4 sm:block sm:px-6 lg:px-8">
-          <div
-            className="flex min-h-[400px] items-end gap-5 transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(-${Math.max(0, Math.min(infraIdx, INFRA_CARDS.length - 1)) * 380}px)` }}
-          >
-            {INFRA_CARDS.map((card, idx) => {
-              const isActive = idx === infraIdx;
-              const label = h.infra.titles[card.title] || card.title;
-              return (
-                <Link
-                  key={card.title}
-                  href="/campus"
-                  onMouseEnter={() => setInfraIdx(idx)}
-                  className={`group relative w-[360px] shrink-0 overflow-hidden rounded-[20px] bg-[#183D3E] transition-all duration-500 ${
-                    isActive ? "shadow-xl" : "opacity-90 hover:opacity-100"
-                  }`}
-                >
-                  <img
-                    src={card.image}
-                    alt={label}
-                    width={600}
-                    height={720}
-                    loading="lazy"
-                    className={`w-full object-cover transition-all duration-500 ease-out ${
-                      isActive ? "h-[390px]" : "h-[275px]"
-                    }`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                  <p className="absolute inset-x-0 bottom-0 p-5 text-base font-bold text-white">
-                    {label}
-                  </p>
-                </Link>
-              );
-            })}
           </div>
         </div>
       </section>

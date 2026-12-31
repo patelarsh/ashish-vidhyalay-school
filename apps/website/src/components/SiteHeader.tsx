@@ -74,9 +74,9 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
       href: "/about",
       children: [
         { label: "About Ashish Vidhyalay", href: "/about" },
+        { label: "Our Founding Story", href: "/our-story" },
         { label: "Welcome Address", href: "/welcome" },
         { label: "Leadership & Faculty", href: "/faculty" },
-        { label: "Notice Board", href: "/notices" },
       ],
     },
     {
@@ -97,7 +97,6 @@ export function SiteHeader({ settings }: { settings: SchoolSettings }) {
         { label: "Events, News & Activities", href: "/news" },
         { label: "Campus & Facilities Gallery", href: "/campus" },
         { label: "Events & Calendar", href: "/events" },
-        { label: "School Transport Routes", href: "/transport" },
       ],
     },
     {
